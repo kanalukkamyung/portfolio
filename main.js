@@ -126,7 +126,7 @@ const frame = now => {
   if (root.classList.contains('peek')) { $('#peek').style.transform = `translate(${px}px,${py}px)`; $('#view').style.transform = `translate(${vx}px,${vy}px)`; }
   if (!calm) {
     const d = y - last; if (Math.abs(d) > 1) dir = d > 0 ? -1 : 1;
-    if (y < h * 1.2) { x += dir * dt * (.09 + Math.min(Math.abs(d), 60) * .006); x = ((x % unit) - unit) % unit; track.style.transform = `translateX(${x}px)`; pic.style.transform = `translateY(${y * -.06}px)`; }
+    if (y < h * 1.2) { x += dir * dt * (.09 + Math.min(Math.abs(d), 60) * .006); x = ((x % unit) - unit) % unit; track.style.transform = `translateX(${x}px)`; pic.style.transform = `translateY(${y * .22}px)`; }
     const r = slides.getBoundingClientRect(), t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / h));
     slide += (t - slide) * .1; rows[0].style.transform = `translateX(${slide * -9}vw)`; rows[1].style.transform = `translateX(${slide * 9}vw)`;
     const c = curve.getBoundingClientRect(); round.style.transform = `scaleY(${1 - Math.max(0, Math.min(1, (h - c.top) / h)) * .75})`;
