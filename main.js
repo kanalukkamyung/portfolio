@@ -67,12 +67,12 @@ const views = {
 <section class="wrap" id="works"><h2>ผลงานเด่น</h2>${workGrid()}</section>`,
 
   about: () => `${head('เกี่ยวกับผม', S.intro)}
+<section class="wrap" id="school"><h2>ประวัติการศึกษา</h2><ul id="edu">${S.education.map(([a, b, c, d]) => `<li><h3>${esc(b)}</h3><div><p>${esc(a)}</p><p>${esc(c)}</p>${d ? `<p>${esc(d)}</p>` : ''}</div></li>`).join('')}</ul></section>
 <section class="wrap" id="goal"><h2>เป้าหมายอาชีพ</h2><div class="goal">${text(S.goal)}</div></section>
 ${S.journey ? `<section class="wrap" id="journey"><div class="side"><h2>Career Journey</h2><p>เส้นทางตั้งแต่ ปวส. จนถึงปัจจุบัน</p></div>
   <ol class="path">${S.journey.map(j => { const u = j.slug ? `experience-${j.slug}.html` : j.url; return `<li class="step${j.next ? ' future' : ''}"><p class="no">${esc(j.tag)}<span>${esc(j.when)}</span></p><h3>${u ? `<a href="${esc(u)}">${esc(j.title)} ↗</a>` : esc(j.title)}</h3><p>${esc(j.text)}</p></li>`; }).join('')}</ol></section>` : ''}
 <section class="wrap" id="about"><h2>ทักษะความสามารถ</h2><div class="serv" id="serv">${S.skills.map(([a, b, p]) => `<div>${p ? art(p) : ''}<h3>${esc(a)}</h3><ul>${b.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div></section>
-<section id="apps"><h2 class="wrap">โปรแกรมที่ใช้</h2>${S.apps.map(r => { const g = (hide = '') => `<ul class="group"${hide}>${r.map(([n, u]) => `<li><img src="${esc(u)}" alt=""><span>${esc(n)}</span></li>`).join('')}</ul>`; return `<div class="run"><div class="belt">${g()}${g(' aria-hidden="true"')}</div></div>`; }).join('')}</section>
-<section class="wrap" id="school"><h2>ประวัติการศึกษา</h2><ul id="edu">${S.education.map(([a, b, c, d]) => `<li><h3>${esc(b)}</h3><div><p>${esc(a)}</p><p>${esc(c)}</p>${d ? `<p>${esc(d)}</p>` : ''}</div></li>`).join('')}</ul></section>`,
+<section id="apps"><h2 class="wrap">โปรแกรมที่ใช้</h2>${S.apps.map(r => { const g = (hide = '') => `<ul class="group"${hide}>${r.map(([n, u]) => `<li><img src="${esc(u)}" alt=""><span>${esc(n)}</span></li>`).join('')}</ul>`; return `<div class="run"><div class="belt">${g()}${g(' aria-hidden="true"')}</div></div>`; }).join('')}</section>`,
 
   experience: () => `${head('ประสบการณ์ฝึกงาน', `ฝึกงานด้าน IT Support ${P.length} แห่ง ทั้งในโรงพยาบาลและศาล`)}
 <section class="wrap exps">${P.map((p, i) => `<a class="exp" href="${placeUrl(p)}">${art(p)}<div><span class="no">${num(i)}</span><h2>${esc(p.place)}</h2><p>${esc(p.role)}</p><p class="no">${esc(p.time)}</p><span class="go">ดูรายละเอียด ↗</span></div></a>`).join('')}</section>`,
