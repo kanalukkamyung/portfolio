@@ -13,13 +13,13 @@ const SITE = {
   // art: hospital | network | court | desk   หรือใส่ image: 'images/xxx.jpg' เพื่อใช้รูปจริง
   // url: ใส่ลิงก์ (ถ้ามี) แล้วปุ่ม "เปิดเว็บไซต์" จะแสดงในหน้ารายละเอียด
   jobs: [
-    { place: 'โรงพยาบาลสรรพสิทธิประสงค์', role: 'IT Support / Network (Intern)', time: '3 เดือน', art: 'hospital', bg: '#cfe0ea', fg: '#0f4c81', image: 'images/job-sunpasit.webp', url: '',
+    { place: 'โรงพยาบาลสรรพสิทธิประสงค์', icon: 'cross', role: 'IT Support / Network (Intern)', time: '3 เดือน', art: 'hospital', bg: '#d5e2ec', fg: '#004170', image: 'images/job-sunpasit.webp', url: '',
       text: 'ดูแลและซ่อมบำรุงคอมพิวเตอร์ เครื่องพิมพ์ สนับสนุนการใช้งานระบบคอมพิวเตอร์แก่บุคลากรภายในโรงพยาบาล ทั้งแบบ On-site และ Remote ตรวจสอบและแก้ไขปัญหา Hardware และ Software เพื่อให้การปฏิบัติงานเป็นไปอย่างต่อเนื่อง' },
-    { place: 'โรงพยาบาลสมเด็จพระยุพราชเดชอุดม', role: 'IT Support / Network (Intern)', time: '1 ปี', art: 'network', bg: '#1f2a4d', fg: '#7fd0c7', image: 'images/job-detudom.webp', url: '',
+    { place: 'โรงพยาบาลสมเด็จพระยุพราชเดชอุดม', icon: 'cross', role: 'IT Support / Network (Intern)', time: '1 ปี', art: 'network', bg: '#16181c', fg: '#a9cbe4', image: 'images/job-detudom.webp', url: '',
       text: 'ดูแลและซ่อมบำรุงคอมพิวเตอร์ เครื่องพิมพ์ และอุปกรณ์ต่อพ่วง ติดตั้งระบบปฏิบัติการและโปรแกรมต่าง ๆ พร้อมให้คำแนะนำและแก้ไขปัญหาการใช้งานแก่บุคลากรภายในองค์กร' },
-    { place: 'ศาลจังหวัดอุบลราชธานี', role: 'IT Support (Intern)', time: '5 เดือน', art: 'court', bg: '#d9d4c9', fg: '#8a5a34', image: 'images/job-ubon.webp', pos: 'top', url: '',
+    { place: 'ศาลจังหวัดอุบลราชธานี', icon: 'gavel', role: 'IT Support (Intern)', time: '5 เดือน', art: 'court', bg: '#e3e5e8', fg: '#33597a', image: 'images/job-ubon.webp', pos: 'top', url: '',
       text: 'ติดตั้งและตั้งค่าเครื่องคอมพิวเตอร์และอุปกรณ์สำนักงาน สนับสนุนการใช้งานโปรแกรมและแก้ไขปัญหาด้านเทคนิคเบื้องต้นให้แก่เจ้าหน้าที่' },
-    { place: 'ศาลจังหวัดรัตนบุรี', role: 'IT Support (Intern)', time: '2 เดือน', art: 'desk', bg: '#455ce9', fg: '#ffd166', image: 'images/job-rattanaburi.webp', url: '',
+    { place: 'ศาลจังหวัดรัตนบุรี', icon: 'gavel', role: 'IT Support (Intern)', time: '2 เดือน', art: 'desk', bg: '#7fa6c4', fg: '#004170', image: 'images/job-rattanaburi.webp', url: '',
       text: 'ตรวจสอบความพร้อมของเครื่องคอมพิวเตอร์และอุปกรณ์ต่อพ่วง พร้อมช่วยเหลือเจ้าหน้าที่ในการใช้งานและแก้ไขปัญหาซอฟต์แวร์เบื้องต้น' }
   ],
   // ผลงาน: รูปแรกใน images คือภาพปก รูปที่เหลือแสดงในหน้ารายละเอียด
@@ -38,19 +38,19 @@ const SITE = {
   ],
   // แถวภาพที่เลื่อนสวนทางกัน (แถวละ 4 รูป)
   slides: [
-    { art: 'laser', bg: '#455ce9', fg: '#455ce9' }, { art: 'clone', bg: '#1f2a4d', fg: '#7fd0c7' }, { art: 'fuser', bg: '#d9d4c9', fg: '#d9432f' }, { art: 'talk', bg: '#cfe0ea', fg: '#455ce9' },
-    { art: 'ink', bg: '#dfe9ee', fg: '#1f5c66' }, { art: 'code', bg: '#1f5c66', fg: '#7fd0c7' }, { art: 'network', bg: '#5b2333', fg: '#f3b6a5' }, { art: 'update', bg: '#cfe0ea', fg: '#455ce9' }
+    { art: 'laser', bg: '#d5e2ec', fg: '#004170' }, { art: 'clone', bg: '#004170', fg: '#a9cbe4' }, { art: 'fuser', bg: '#e3e5e8', fg: '#004170' }, { art: 'talk', bg: '#d5e2ec', fg: '#004170' },
+    { art: 'ink', bg: '#e3e5e8', fg: '#004170' }, { art: 'code', bg: '#0f2f4a', fg: '#a9cbe4' }, { art: 'network', bg: '#16181c', fg: '#a9cbe4' }, { art: 'update', bg: '#d5e2ec', fg: '#004170' }
   ],
   // ทักษะ: [ชื่อ, [รายการ], ภาพ]   ภาพใช้ art, bg, fg หรือ image: 'images/xxx.webp'
   skills: [
     ['IT Support', ['ตรวจสอบและแก้ไขปัญหา Hardware / Software', 'ติดตั้ง Windows, Driver และโปรแกรมต่าง ๆ', 'ซ่อมบำรุงคอมพิวเตอร์และเครื่องพิมพ์', 'เปลี่ยน SSD โคลนดิสก์ และอัปเดต BIOS', 'ให้คำแนะนำและช่วยเหลือผู้ใช้งาน'],
-      { art: 'desk', bg: '#1f5c66', fg: '#ffd166' }],
+      { art: 'desk', bg: '#7fa6c4', fg: '#004170' }],
     ['Network (พื้นฐาน)', ['ความรู้พื้นฐานด้าน LAN / Wi-Fi', 'การตั้งค่า IP Address เบื้องต้น', 'ติดตั้งสวิตช์และเตรียมสาย LAN', 'การตรวจสอบปัญหาการเชื่อมต่อเครือข่าย'],
-      { art: 'network', bg: '#1f2a4d', fg: '#7fd0c7' }],
+      { art: 'network', bg: '#16181c', fg: '#a9cbe4' }],
     ['Software & Development', ['Microsoft Office (Word, Excel, PowerPoint)', 'PHP / HTML / CSS / JavaScript', 'MySQL / phpMyAdmin'],
-      { art: 'code', bg: '#455ce9', fg: '#7fd0c7' }],
+      { art: 'code', bg: '#0f2f4a', fg: '#a9cbe4' }],
     ['Soft Skills', ['การวิเคราะห์และแก้ไขปัญหาเฉพาะหน้า', 'การสื่อสารและทำงานร่วมกับผู้อื่น', 'มีใจรักงานบริการ (Service Mind)', 'พร้อมเรียนรู้เทคโนโลยีใหม่ ๆ'],
-      { art: 'talk', bg: '#d9d4c9', fg: '#455ce9' }]
+      { art: 'talk', bg: '#d5e2ec', fg: '#004170' }]
   ],
   education: [
     ['ปริญญาตรี (กำลังศึกษา)', 'มหาวิทยาลัยราชภัฏอุบลราชธานี', 'คณะบริหารและการจัดการ สาขาธุรกิจดิจิทัล (เทียบโอน)', 'คาดว่าจะสำเร็จการศึกษา มีนาคม 2570'],
