@@ -76,6 +76,8 @@ const SITE = {
       { art: 'network', bg: '#2c2e32', fg: '#d5d7da' }],
     ['Software & Development', ['Microsoft Office (Word, Excel, PowerPoint)', 'PHP / HTML / CSS / JavaScript', 'MySQL / phpMyAdmin'],
       { art: 'code', bg: '#45474d', fg: '#c9cbcf' }],
+    ['AI', ['ใช้ AI (Claude) เป็นผู้ช่วยพัฒนาเว็บไซต์', 'ใช้ AI ช่วยเขียนโค้ดในโครงงาน ITStock', 'เขียนคำสั่ง (Prompt) และปรับแก้จนได้ผลตามต้องการ', 'ตรวจผลลัพธ์จาก AI ก่อนนำไปใช้งาน'],
+      { art: 'ai', bg: '#2c2e32', fg: '#c9cbcf' }],
     ['Soft Skills', ['การวิเคราะห์และแก้ไขปัญหาเฉพาะหน้า', 'การสื่อสารและทำงานร่วมกับผู้อื่น', 'มีใจรักงานบริการ (Service Mind)', 'พร้อมเรียนรู้เทคโนโลยีใหม่ ๆ'],
       { art: 'talk', bg: '#3a3c41', fg: '#85888f' }]
   ],
