@@ -64,7 +64,6 @@ const views = {
   home: () => `
 <section id="home" class="hero">
   <div class="me" id="me">${me}</div>
-  <div class="place"><span>${S.badge.map(esc).join('<br>')}</span><b><i class="ready-dot"></i></b></div>
   <div class="role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 7v12H7"/></svg><p>${S.role.map(esc).join('<br>')}</p></div>
   <h1 class="big"><span class="sr">${esc(S.name)}</span><span id="track" aria-hidden="true">${`<span>${esc(S.name)} —</span>`.repeat(4)}</span></h1>
 </section>

@@ -3,7 +3,6 @@ const SITE = {
   name: 'Kanaluk Kamyung',
   role: ['IT Support', '& Network'],
   location: ['อยู่ที่', 'อุบลราชธานี'],   // แสดงท้ายหน้าและในเมนู
-  badge: ['พร้อมเริ่มงาน', 'เมษายน 2570'],   // ป้ายด้านซ้ายในหน้า Home
   timezone: 'Asia/Bangkok',
   photo: 'images/me.webp',
   email: 'kanaluk.kamyung22@gmail.com',
