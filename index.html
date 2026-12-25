@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คนาลักษ์ คำยวง IT Support</title>
+<meta name="claude:search" content="A one-page Thai portfolio and online resume for an IT Support candidate. It opens with a greeting loader, a full-screen photo and a giant scrolling name, then lists internships with illustrated previews that follow the cursor, illustrated repair, network and web work that open in a detail view, skills, education and a dark contact footer. Grey, near-black and blue agency style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#home" data-mag><span>©</span> <span data-t="name"></span></a>
+  <nav aria-label="เมนูหลัก"><a href="#work" data-mag>ประสบการณ์</a><a href="#works" data-mag>ผลงาน</a><a href="#about" data-mag>ทักษะ</a><a href="#contact" data-mag>ติดต่อ</a></nav>
+</header>
+<button id="burger" class="burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="menu" data-mag><i></i><i></i></button>
+<div id="shade"></div>
+<aside id="menu" inert>
+  <p>เมนู</p>
+  <nav aria-label="เมนูด้านข้าง"><a href="#home">หน้าแรก</a><a href="#work">ประสบการณ์</a><a href="#works">ผลงาน</a><a href="#about">ทักษะ</a><a href="#contact">ติดต่อ</a></nav>
+  <div class="soc"></div>
+</aside>
+
+<main>
+<section id="home" class="hero">
+  <div class="me" id="me"></div>
+  <div class="place"><span id="place"></span><b><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M3 20h34M6 11h28M6 29h28"/><ellipse class="spin" cx="20" cy="20" rx="8" ry="17"/><ellipse class="spin b" cx="20" cy="20" rx="8" ry="17"/></svg></b></div>
+  <div class="role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 7v12H7"/></svg><p id="role"></p></div>
+  <h1 class="big"><span class="sr" data-t="name"></span><span id="track" aria-hidden="true"></span></h1>
+</section>
+
+<section class="wrap intro">
+  <p class="lead" id="intro"></p>
+  <div><p id="about1"></p><a class="ball" href="#about" data-mag><span>ดูทักษะ</span></a></div>
+</section>
+
+<section class="wrap" id="work">
+  <h2>ประสบการณ์ฝึกงาน</h2>
+  <ul id="list"></ul>
+</section>
+
+<section class="wrap" id="works">
+  <h2>ผลงาน</h2>
+  <ul id="grid"></ul>
+</section>
+
+<section class="slides" aria-hidden="true"><div class="row"></div><div class="row"></div></section>
+
+<section class="wrap" id="about">
+  <h2>ทักษะความสามารถ</h2>
+  <div class="serv" id="serv"></div>
+</section>
+<section class="wrap" id="school">
+  <h2>ประวัติการศึกษา</h2>
+  <ul id="edu"></ul>
+</section>
+<div class="curve" aria-hidden="true"><i></i></div>
+</main>
+
+<footer id="contact">
+  <div class="wrap in">
+    <h2><span class="ava" id="ava"></span>มาทำงาน<br>ด้วยกันไหม</h2>
+    <div class="line"><button class="ball blue" id="copy" data-mag><span>คัดลอกอีเมล</span></button></div>
+    <div class="pills"><a id="mail" class="pill" data-mag></a><a id="tel" class="pill" data-mag></a></div>
+    <p id="said" role="status"></p>
+    <div class="end"><p>เวลาท้องถิ่น<br><b id="clock"></b></p><div class="soc"></div></div>
+  </div>
+</footer>
+
+<div id="peek" aria-hidden="true"><div></div></div><div id="view" aria-hidden="true">ดูเพิ่ม</div>
+<dialog id="case" aria-labelledby="ct"><button id="shut" aria-label="ปิด"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="cart"></div><div class="cb"><h2 id="ct"></h2><p id="cx"></p><dl><dt id="cl">ตำแหน่ง</dt><dd id="cr"></dd><dt id="ck">ระยะเวลา</dt><dd id="cy"></dd></dl><a id="cu" class="pill">เปิดเว็บไซต์</a><div id="more"></div></div></dialog>
+<script src="content.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
