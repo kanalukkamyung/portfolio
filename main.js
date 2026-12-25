@@ -71,20 +71,18 @@ const box = $('#case'), list = $('#list');
 const show = (cover, title, text, rows, url, more = []) => {
   root.classList.remove('peek');
   $('#cart').innerHTML = cover; $('#ct').textContent = title; $('#cx').textContent = text;
-  $('#cl').textContent = rows[0][0]; $('#cr').textContent = rows[0][1];
-  $('#ck').hidden = $('#cy').hidden = !rows[1];
-  if (rows[1]) { $('#ck').textContent = rows[1][0]; $('#cy').textContent = rows[1][1]; }
+  $('#case dl').innerHTML = rows.map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('');
   $('#cu').hidden = !url; if (url) $('#cu').href = url;
   $('#more').innerHTML = more.map((u, i) => `<img src="${esc(u)}" alt="${esc(title)} ภาพที่ ${i + 2}">`).join('');
   box.showModal(); box.scrollTop = 0;
 };
 list.onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  const p = P[b.dataset.i]; show(art(p), p.place, p.text, [['ตำแหน่ง', p.role], ['ระยะเวลา', p.time]], p.url);
+  const p = P[b.dataset.i]; box.classList.toggle('wide', false); show(art(p), p.place, p.text, [['ตำแหน่ง', p.role], ['ระยะเวลา', p.time]], p.url);
 };
 $('#grid').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  const w = S.works[b.dataset.i]; show(w.images[0] ? shot(w.images[0], w.title) : art(w), w.title, w.text, [['ประเภทงาน', w.type]], w.url, w.images.slice(1));
+  const w = S.works[b.dataset.i]; show(w.images[0] ? shot(w.images[0], w.title) : art(w), w.title, w.text, [['ประเภทงาน', w.type], ...(w.rows || [])], w.url, w.images.slice(1)); box.classList.toggle('wide', !!w.wide);
 };
 $('#shut').onclick = () => box.close();
 box.onclick = e => e.target === box && box.close();
