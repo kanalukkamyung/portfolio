@@ -179,10 +179,7 @@ dialog{background:#101114;border:1px solid var(--rule)}#shut{border:1px solid #f
 .more{display:flex;justify-content:center;margin-top:clamp(36px,5vw,64px)}
 .goal p{font-weight:300;font-size:clamp(23px,2.7vw,37px);line-height:1.6;max-width:29em}#goal{padding-top:clamp(40px,6vw,90px)}
 
-.exps{padding-top:0;display:grid;gap:clamp(64px,9vw,130px)}
-.exp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}.exp:nth-child(even) .art{order:2}
-.exp .art{aspect-ratio:4/3;height:auto}.exp .art img{transition:scale .9s var(--ease)}.exp:hover .art img{scale:1.05}
-.exp h2{font-weight:300;font-size:clamp(28px,3.5vw,50px);line-height:1.35;margin:10px 0 14px}.no{color:var(--soft)}.exp .go{display:inline-block;margin-top:22px;border-bottom:1px solid #ffffff55;padding-bottom:4px}
+.no{color:var(--soft)}
 
 .spot{position:relative;overflow:hidden;isolation:isolate;padding-top:clamp(130px,13vw,180px);padding-bottom:0}
 .spot .blur{position:absolute;inset:-60px;z-index:-1;-webkit-mask:linear-gradient(#000 40%,#0000 92%);mask:linear-gradient(#000 40%,#0000 92%)}.spot .blur img{width:100%;height:100%;object-fit:cover;filter:blur(38px) brightness(.34) saturate(.7)}
@@ -205,10 +202,9 @@ dialog{background:#101114;border:1px solid var(--rule)}#shut{border:1px solid #f
 #veil.on{translate:0 0;visibility:visible}#veil.in{visibility:visible;animation:veilin .75s var(--ease) both}#veil.out{visibility:visible;animation:veilout .85s .25s var(--ease) both}
 @keyframes veilin{from{translate:0 125%}to{translate:0 0}}@keyframes veilout{from{translate:0 0}to{translate:0 -125%}}
 #veil span{display:flex;align-items:center;gap:.35em}#veil span::before{content:"";width:.2em;height:.2em;border-radius:50%;background:#fff}
-@media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr)}.stats li{display:flex;justify-content:space-between;align-items:baseline;gap:20px}.stats li span{text-align:right}.exp,.fact{grid-template-columns:minmax(0,1fr)}.exp:nth-child(even) .art{order:0}.shot-big .art{aspect-ratio:4/3}}
+@media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr)}.stats li{display:flex;justify-content:space-between;align-items:baseline;gap:20px}.stats li span{text-align:right}.fact{grid-template-columns:minmax(0,1fr)}.shot-big .art{aspect-ratio:4/3}}
 #goal h2{font-weight:300;font-size:clamp(32px,4.6vw,60px);line-height:1.3;margin-bottom:clamp(28px,4vw,52px)}
 .page .lead{text-wrap:balance}
-@media(min-width:761px){.exp:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
 .next .art img{filter:blur(9px);scale:1.08}
 
 /* Career Journey */
@@ -281,3 +277,18 @@ dl.ready{display:block}
 /* ชื่อใหญ่ในหน้า Home: ฟอนต์ Unbounded ไล่สีขาวไปเงิน */
 .big{font-family:Unbounded,Anuphan,sans-serif;font-weight:300;font-size:clamp(68px,11.6vw,196px);line-height:1.35;letter-spacing:-.045em}
 #track span{background:linear-gradient(180deg,#fff 38%,#a4a8b0 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Experience: การ์ดภาพใหญ่ ซ้อนกันตอนเลื่อน */
+.exps{padding-top:0;display:grid;gap:clamp(20px,2.4vw,36px)}
+.exp{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:clamp(480px,76svh,760px);padding:clamp(28px,3.4vw,60px);background:#0c0c0e;border:1px solid var(--rule);transition:border-color .5s}
+.exp:hover{border-color:#ffffff59}
+.exp .photo{position:absolute;z-index:-1;inset:0 0 0 38%;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 50%);mask-image:linear-gradient(90deg,transparent 4%,#000 50%)}
+.exp .photo img{width:100%;height:100%;object-fit:cover;filter:brightness(.8);transition:scale 1.2s var(--ease),filter .8s}.exp:hover .photo img{scale:1.05;filter:none}
+.exp .who{max-width:min(42%,640px)}
+.exp h2{font-weight:300;font-size:clamp(30px,3.7vw,62px);line-height:1.3;margin:14px 0 12px;text-wrap:balance}
+.exp .job{font-size:clamp(17px,1.3vw,21px)}.exp .did{color:#c4c6cb;margin-top:14px;max-width:34em}
+.exp .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.long{font-size:clamp(22px,2.2vw,36px);font-weight:300;line-height:1}.long b{font:300 clamp(96px,12vw,210px)/.8 Unbounded,Anuphan,sans-serif;letter-spacing:-.05em;margin-right:.06em;background:linear-gradient(180deg,#fff 30%,#a4a8b0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.exp .pill{min-height:56px;padding:0 28px;background:#0b0b0dd9;border-color:#ffffff40;white-space:nowrap}
+@media(min-width:901px) and (min-height:640px){.exp{position:sticky;top:calc(90px + var(--i)*10px)}}
+@media(max-width:900px){.exp{min-height:0;padding:0 0 26px;gap:26px}.exp .photo{position:relative;inset:auto;display:block;aspect-ratio:16/10;margin-bottom:-60px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}.exp .who{max-width:none;padding:0 24px}.exp .foot{padding:0 24px}.exp .pill{width:auto;min-height:50px;padding:0 20px}}

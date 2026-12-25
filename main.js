@@ -83,7 +83,9 @@ ${S.journey ? `<section class="wrap" id="journey"><div class="side"><h2>เส�
 <section id="apps"><h2 class="wrap">โปรแกรมที่ใช้</h2>${S.apps.map(r => { const g = (hide = '') => `<ul class="group"${hide}>${r.map(([n, u]) => `<li><img src="${esc(u)}" alt=""><span>${esc(n)}</span></li>`).join('')}</ul>`; return `<div class="run"><div class="belt">${g()}${g(' aria-hidden="true"')}</div></div>`; }).join('')}</section>`,
 
   experience: () => `${head('ประสบการณ์ฝึกงาน', `ฝึกงานด้าน IT Support ${P.length} แห่ง ทั้งในโรงพยาบาลและศาล`)}
-<section class="wrap exps">${P.map((p, i) => `<a class="exp" href="${placeUrl(p)}">${art(p)}<div><span class="no">${num(i)}</span><h2>${esc(p.place)}</h2><p>${esc(p.role)}</p><p class="no">${esc(p.time)}</p><span class="go">ดูรายละเอียด ↗</span></div></a>`).join('')}</section>`,
+<section class="wrap exps">${P.map((p, i) => { const [n, unit] = p.time.split(' '); return `<a class="exp" href="${placeUrl(p)}" style="--i:${i}"><span class="photo"><img src="${esc(p.wide)}" alt=""></span>
+  <div class="who"><span class="no">${num(i)} / ${num(P.length - 1)}</span><h2>${esc(p.place).replace('สรรพสิทธิ', 'สรรพ\u2060สิทธิ')}</h2><p class="job">${esc(p.role)}</p><p class="did">${esc(p.solved)}</p></div>
+  <div class="foot"><p class="long"><b>${esc(n)}</b> ${esc(unit)}</p><span class="pill">ดูรายละเอียด ↗</span></div></a>`; }).join('')}</section>`,
 
   place: () => {
     const i = Math.max(0, P.findIndex(p => p.slug === document.body.dataset.slug)), p = P[i], n = P[(i + 1) % P.length];
