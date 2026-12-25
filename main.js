@@ -63,7 +63,7 @@ const root = document.documentElement, burger = $('#burger'), menu = $('#menu');
 const toggle = on => { root.classList.toggle('open', on); menu.inert = !on; burger.setAttribute('aria-expanded', on); burger.setAttribute('aria-label', on ? 'ปิดเมนู' : 'เปิดเมนู'); };
 burger.onclick = () => toggle(!root.classList.contains('open'));
 $('#shade').onclick = () => toggle(false);
-menu.onclick = e => e.target.closest('a') && toggle(false);
+menu.onclick = e => { if (e.target.closest("a")) toggle(false); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('open')) { toggle(false); burger.focus(); } });
 
 /* ---------- รายละเอียดผลงาน ---------- */
@@ -78,14 +78,14 @@ const show = (cover, title, text, rows, url, more = []) => {
 };
 list.onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  const p = P[b.dataset.i]; box.classList.toggle('wide', false); show(art(p), p.place, p.text, [['ตำแหน่ง', p.role], ['ระยะเวลา', p.time]], p.url);
+  const p = P[b.dataset.i]; box.classList.toggle('wide', false); $('#cu').textContent = 'เปิดเว็บไซต์'; show(art(p), p.place, p.text, [['ตำแหน่ง', p.role], ['ระยะเวลา', p.time]], p.url);
 };
 $('#grid').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  const w = S.works[b.dataset.i]; show(w.images[0] ? shot(w.images[0], w.title) : art(w), w.title, w.text, [['ประเภทงาน', w.type], ...(w.rows || [])], w.url, w.images.slice(1)); box.classList.toggle('wide', !!w.wide);
+  const w = S.works[b.dataset.i]; show(w.images[0] ? shot(w.images[0], w.title) : art(w), w.title, w.text, [['ประเภทงาน', w.type], ...(w.rows || [])], w.url, w.images.slice(1)); box.classList.toggle('wide', !!w.wide); $('#cu').textContent = w.link || 'เปิดเว็บไซต์';
 };
 $('#shut').onclick = () => box.close();
-box.onclick = e => e.target === box && box.close();
+box.onclick = e => { if (e.target === box) box.close(); };
 
 $('#copy').onclick = async () => {
   try { await navigator.clipboard.writeText(S.email); $('#said').textContent = 'คัดลอกอีเมลแล้ว'; }

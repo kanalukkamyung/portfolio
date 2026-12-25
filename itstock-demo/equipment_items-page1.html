@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ทะเบียนครุภัณฑ์รายเครื่อง | คลังอุปกรณ์ IT</title>
+
+<link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/vendor/tabler/tabler-icons.min.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/dashboard.css?v=20260902-9">
+</head>
+<body class="app-shell">
+<a class="skip-link" href="#main-content">ข้ามไปเนื้อหาหลัก</a>
+<div class="app-wrapper">
+<nav class="app-sidebar">
+  <div class="app-sidebar-brand">
+        <a href="index.html" class="app-sidebar-brand-mark"
+       data-bs-toggle="tooltip" data-bs-placement="right"
+       title="ระบบบริหารจัดการคลังอุปกรณ์เทคโนโลยีสารสนเทศ" aria-label="ระบบบริหารจัดการคลังอุปกรณ์เทคโนโลยีสารสนเทศ">
+      <svg class="app-brand-symbol" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M15.1 2.7Q16 2.3 16.9 2.7L28.1 7.8Q29.5 8.5 28.1 9.2L16.9 14.4Q16 14.8 15.1 14.4L3.9 9.2Q2.5 8.5 3.9 7.8Z" fill="currentColor"/>
+        <path d="M4 11L14 16V29L4 24ZM7 16.5V18.3L11 20.3V18.5Z" fill="currentColor" fill-rule="evenodd"/>
+        <path d="M18 16L28 11V24L18 29ZM19.5 17.8V19.8L21.9 18.6V25.3L24 24.2V17.55L26.5 16.3V14.3Z" fill="currentColor" fill-rule="evenodd"/>
+      </svg>
+    </a>
+    <div class="dashboard-only dashboard-brand-copy"><strong>คลังอุปกรณ์ไอที</strong><span>ข้อมูลตัวอย่าง</span></div>
+  </div>
+  <ul class="app-sidebar-nav">
+                      <li class="">
+                <a href="index.html">
+          <i class="ti ti-gauge"></i>
+                    <span class="visually-hidden sidebar-menu-label">แดชบอร์ด</span>
+        </a>
+      </li>
+                      <li class="">
+                <a href="items.html">
+          <i class="ti ti-packages"></i>
+                    <span class="visually-hidden sidebar-menu-label">อุปกรณ์</span>
+        </a>
+      </li>
+                      <li class="active">
+                <a href="equipment_items.html" aria-current="page">
+          <i class="ti ti-barcode"></i>
+                    <span class="visually-hidden sidebar-menu-label">ทะเบียนครุภัณฑ์</span>
+        </a>
+      </li>
+                      <li class="">
+                <a href="categories.html">
+          <i class="ti ti-tags"></i>
+                    <span class="visually-hidden sidebar-menu-label">หมวดหมู่</span>
+        </a>
+      </li>
+                      <li class="">
+                <a href="stockin.html">
+          <i class="ti ti-package-import"></i>
+                    <span class="visually-hidden sidebar-menu-label">รับเข้า</span>
+        </a>
+      </li>
+                      <li class="">
+                <a href="stockout.html">
+          <i class="ti ti-package-export"></i>
+                    <span class="visually-hidden sidebar-menu-label">เบิก-จ่าย</span>
+        </a>
+      </li>
+                      <li class="">
+                <a href="loans.html">
+          <i class="ti ti-arrows-exchange"></i>
+                    <span class="visually-hidden sidebar-menu-label">ยืม-คืน</span>
+        </a>
+      </li>
+                      <li class="">
+                <a href="adjust.html">
+          <i class="ti ti-clipboard-check"></i>
+                    <span class="visually-hidden sidebar-menu-label">ตรวจนับ/ปรับยอด</span>
+        </a>
+      </li>
+                      <li class="">
+                <a href="reports.html">
+          <i class="ti ti-chart-bar"></i>
+                    <span class="visually-hidden sidebar-menu-label">รายงาน</span>
+        </a>
+      </li>
+                      <li class="">
+                <a href="users.html">
+          <i class="ti ti-users"></i>
+                    <span class="visually-hidden sidebar-menu-label">ผู้ใช้งาน</span>
+        </a>
+      </li>
+      </ul>
+    <div class="app-sidebar-footer">
+    <div class="dashboard-only dashboard-sidebar-user">
+      <strong>ผู้ดูแลระบบ</strong>
+      <span>ผู้ดูแลระบบ</span>
+    </div>
+    <a href="login.html" class="app-sidebar-logout"
+       data-bs-toggle="tooltip" data-bs-placement="right" title="ออกจากระบบ">
+      <i class="ti ti-logout"></i><span class="visually-hidden sidebar-menu-label">ออกจากระบบ</span>
+    </a>
+  </div>
+</nav>
+  <div class="app-sidebar-backdrop"></div>
+  <div class="app-main">
+    <header class="app-topbar">
+      <button type="button" class="app-hamburger" aria-label="เปิดเมนู" aria-expanded="false">
+        <i class="ti ti-menu-2"></i>
+      </button>
+      <h1 class="app-page-title">ทะเบียนครุภัณฑ์รายเครื่อง</h1>
+      <time class="dashboard-only dashboard-date" datetime="2026-12-26">26/12/2569</time>
+      <div class="app-user-menu">
+        <span class="app-user-name">ผู้ดูแลระบบ</span>
+                              </div>
+    </header>
+        <main class="app-content" id="main-content" tabindex="-1">
+
+<div class="page-actions-bar">
+  <h2 class="page-title-echo">ทะเบียนครุภัณฑ์รายเครื่อง</h2>
+  <a href="equipment_items-form.html" class="btn-app-primary">
+    <i class="ti ti-plus"></i> ลงทะเบียนเครื่อง
+  </a>
+</div>
+
+<form method="get" class="filter-bar">
+  <div class="form-group filter-grow">
+    <label for="q">ค้นหาเลขครุภัณฑ์ / S/N / รุ่น</label>
+    <input type="text" id="q" name="q" class="form-control" placeholder="พิมพ์เลขครุภัณฑ์ S/N หรือชื่อรุ่น..." value="">
+  </div>
+  <div class="form-group">
+    <label for="item_id">รุ่น</label>
+    <select id="item_id" name="item_id" class="form-control">
+      <option value="0">ทั้งหมด</option>
+              <option value="3" >
+          คอมพิวเตอร์ตั้งโต๊ะ HP ProDesk 400 (IT-PC-001)
+        </option>
+              <option value="4" >
+          จอมอนิเตอร์ Dell 24 นิ้ว (IT-PC-002)
+        </option>
+              <option value="16" >
+          เครื่องพิมพ์ฉลากบาร์โค้ด (IT-PR-002)
+        </option>
+              <option value="15" >
+          เครื่องพิมพ์เลเซอร์ HP LaserJet M404 (IT-PR-001)
+        </option>
+              <option value="1" >
+          โน้ตบุ๊ก Dell Latitude 5440 (IT-NB-001)
+        </option>
+              <option value="2" >
+          โน้ตบุ๊ก Lenovo ThinkPad E14 (IT-NB-002)
+        </option>
+          </select>
+  </div>
+  <div class="form-group">
+    <label for="status">สถานะเครื่อง</label>
+    <select id="status" name="status" class="form-control">
+      <option value="">ทั้งหมด</option>
+              <option value="available" >พร้อมให้ยืม</option>
+              <option value="on_loan" >ถูกยืมอยู่</option>
+              <option value="repair" >ส่งซ่อม</option>
+              <option value="retired" >จำหน่ายแล้ว</option>
+          </select>
+  </div>
+  <div class="filter-actions">
+    <button type="submit" class="btn-app-outline"><i class="ti ti-search"></i> ค้นหา</button>
+      </div>
+</form>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th scope="col">เลขครุภัณฑ์</th>
+        <th scope="col">รุ่น</th>
+        <th scope="col">S/N</th>
+        <th scope="col">สถานะ</th>
+        <th scope="col">ตำแหน่ง</th>
+        <th scope="col" class="col-actions">จัดการ</th>
+      </tr>
+    </thead>
+    <tbody>
+                                  <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-001</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Dell Latitude 5440</div>
+              <span class="item-code">IT-NB-001</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0001</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-user-share"></i> ถูกยืมอยู่</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="1">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-001&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-002</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Dell Latitude 5440</div>
+              <span class="item-code">IT-NB-001</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0002</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="2">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-002&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-003</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Dell Latitude 5440</div>
+              <span class="item-code">IT-NB-001</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0003</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="3">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-003&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-004</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Dell Latitude 5440</div>
+              <span class="item-code">IT-NB-001</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0004</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="4">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-004&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-005</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Dell Latitude 5440</div>
+              <span class="item-code">IT-NB-001</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0005</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="5">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-005&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-006</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Dell Latitude 5440</div>
+              <span class="item-code">IT-NB-001</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0006</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="6">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-006&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-007</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Dell Latitude 5440</div>
+              <span class="item-code">IT-NB-001</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0007</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="7">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-007&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-008</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Dell Latitude 5440</div>
+              <span class="item-code">IT-NB-001</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0008</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="8">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-008&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-009</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Dell Latitude 5440</div>
+              <span class="item-code">IT-NB-001</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0009</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="9">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-009&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-010</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Dell Latitude 5440</div>
+              <span class="item-code">IT-NB-001</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0010</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="10">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-010&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-011</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Dell Latitude 5440</div>
+              <span class="item-code">IT-NB-001</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0011</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="11">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-011&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-012</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Dell Latitude 5440</div>
+              <span class="item-code">IT-NB-001</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0012</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="12">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-012&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-013</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Dell Latitude 5440</div>
+              <span class="item-code">IT-NB-001</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0013</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="13">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-013&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-014</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Dell Latitude 5440</div>
+              <span class="item-code">IT-NB-001</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0014</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="14">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-014&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-015</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Dell Latitude 5440</div>
+              <span class="item-code">IT-NB-001</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0015</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="15">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-015&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-016</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Lenovo ThinkPad E14</div>
+              <span class="item-code">IT-NB-002</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0016</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="16">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-016&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-017</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Lenovo ThinkPad E14</div>
+              <span class="item-code">IT-NB-002</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0017</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="17">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-017&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-018</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Lenovo ThinkPad E14</div>
+              <span class="item-code">IT-NB-002</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0018</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-user-share"></i> ถูกยืมอยู่</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="18">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-018&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-019</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Lenovo ThinkPad E14</div>
+              <span class="item-code">IT-NB-002</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0019</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="19">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-019&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                            <tr>
+            <td data-label="เลขครุภัณฑ์"><span class="data-num">DEMO-NB-020</span></td>
+            <td class="cell-block" data-label="รุ่น">
+              <div>โน้ตบุ๊ก Lenovo ThinkPad E14</div>
+              <span class="item-code">IT-NB-002</span>
+            </td>
+            <td data-label="S/N">SN-DEMO-0020</td>
+            <td data-label="สถานะ">
+              <span class="type-badge"><i class="ti ti-circle-check"></i> พร้อมให้ยืม</span>
+            </td>
+            <td class="cell-block" data-label="ตำแหน่ง">ห้องเก็บอุปกรณ์</td>
+            <td class="col-actions" data-label="จัดการ">
+              <a href="#" data-demo class="btn-icon-action" title="แก้ไข">
+                <i class="ti ti-pencil"></i> แก้ไข
+              </a>
+                            <form method="post" action="#" class="inline-form">
+                                <input type="hidden" name="id" value="20">
+                <button type="submit" class="btn-icon-action danger" title="ปิดทะเบียน"
+                        data-confirm-message="ยืนยันปิดทะเบียนเครื่อง &quot;DEMO-NB-020&quot; ?" data-confirm-variant="danger">
+                  <i class="ti ti-archive"></i> ปิดทะเบียน
+                </button>
+              </form>
+            </td>
+          </tr>
+                  </tbody>
+  </table>
+</div>
+
+  <nav class="app-pagination" aria-label="แบ่งหน้า">
+    <div class="pages"><span class="current" aria-current="page">1</span><a href="equipment_items-page2.html">2</a></div>    <span>ทั้งหมด 25 รายการ — หน้า 1 / 2</span>
+  </nav>
+
+    </main>
+  </div>
+</div>
+
+
+<div class="modal fade" id="confirmActionModal" tabindex="-1" aria-labelledby="confirmActionTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="confirmActionTitle">ยืนยันการทำรายการ</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+      </div>
+      <div class="modal-body" id="confirmActionMessage"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-app-outline" data-bs-dismiss="modal">ยกเลิก</button>
+        <button type="button" class="btn-app-primary" id="confirmActionSubmit">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/demo.js"></script>
+</body>
+</html>

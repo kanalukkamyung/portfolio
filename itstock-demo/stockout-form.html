@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>บันทึกเบิกจ่าย | คลังอุปกรณ์ IT</title>
+
+<link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
+<link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/vendor/tabler/tabler-icons.min.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/dashboard.css?v=20260902-9">
+</head>
+<body class="app-shell">
+<a class="skip-link" href="#main-content">ข้ามไปเนื้อหาหลัก</a>
+<div class="app-wrapper">
+<nav class="app-sidebar">
+  <div class="app-sidebar-brand">
+        <a href="index.html" class="app-sidebar-brand-mark"
+       data-bs-toggle="tooltip" data-bs-placement="right"
+       title="ระบบบริหารจัดการคลังอุปกรณ์เทคโนโลยีสารสนเทศ" aria-label="ระบบบริหารจัดการคลังอุปกรณ์เทคโนโลยีสารสนเทศ">
+      <svg class="app-brand-symbol" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M15.1 2.7Q16 2.3 16.9 2.7L28.1 7.8Q29.5 8.5 28.1 9.2L16.9 14.4Q16 14.8 15.1 14.4L3.9 9.2Q2.5 8.5 3.9 7.8Z" fill="currentColor"/>
+        <path d="M4 11L14 16V29L4 24ZM7 16.5V18.3L11 20.3V18.5Z" fill="currentColor" fill-rule="evenodd"/>
+        <path d="M18 16L28 11V24L18 29ZM19.5 17.8V19.8L21.9 18.6V25.3L24 24.2V17.55L26.5 16.3V14.3Z" fill="currentColor" fill-rule="evenodd"/>
+      </svg>
+    </a>
+    <div class="dashboard-only dashboard-brand-copy"><strong>คลังอุปกรณ์ไอที</strong><span>ข้อมูลตัวอย่าง</span></div>
+  </div>
+  <ul class="app-sidebar-nav">
+                      <li class="">
+                <a href="index.html">
+          <i class="ti ti-gauge"></i>
+                    <span class="visually-hidden sidebar-menu-label">แดชบอร์ด</span>
+        </a>
+      </li>
+                      <li class="">
+                <a href="items.html">
+          <i class="ti ti-packages"></i>
+                    <span class="visually-hidden sidebar-menu-label">อุปกรณ์</span>
+        </a>
+      </li>
+                      <li class="">
+                <a href="equipment_items.html">
+          <i class="ti ti-barcode"></i>
+                    <span class="visually-hidden sidebar-menu-label">ทะเบียนครุภัณฑ์</span>
+        </a>
+      </li>
+                      <li class="">
+                <a href="categories.html">
+          <i class="ti ti-tags"></i>
+                    <span class="visually-hidden sidebar-menu-label">หมวดหมู่</span>
+        </a>
+      </li>
+                      <li class="">
+                <a href="stockin.html">
+          <i class="ti ti-package-import"></i>
+                    <span class="visually-hidden sidebar-menu-label">รับเข้า</span>
+        </a>
+      </li>
+                      <li class="active">
+                <a href="stockout.html" aria-current="page">
+          <i class="ti ti-package-export"></i>
+                    <span class="visually-hidden sidebar-menu-label">เบิก-จ่าย</span>
+        </a>
+      </li>
+                      <li class="">
+                <a href="loans.html">
+          <i class="ti ti-arrows-exchange"></i>
+                    <span class="visually-hidden sidebar-menu-label">ยืม-คืน</span>
+        </a>
+      </li>
+                      <li class="">
+                <a href="adjust.html">
+          <i class="ti ti-clipboard-check"></i>
+                    <span class="visually-hidden sidebar-menu-label">ตรวจนับ/ปรับยอด</span>
+        </a>
+      </li>
+                      <li class="">
+                <a href="reports.html">
+          <i class="ti ti-chart-bar"></i>
+                    <span class="visually-hidden sidebar-menu-label">รายงาน</span>
+        </a>
+      </li>
+                      <li class="">
+                <a href="users.html">
+          <i class="ti ti-users"></i>
+                    <span class="visually-hidden sidebar-menu-label">ผู้ใช้งาน</span>
+        </a>
+      </li>
+      </ul>
+    <div class="app-sidebar-footer">
+    <div class="dashboard-only dashboard-sidebar-user">
+      <strong>ผู้ดูแลระบบ</strong>
+      <span>ผู้ดูแลระบบ</span>
+    </div>
+    <a href="login.html" class="app-sidebar-logout"
+       data-bs-toggle="tooltip" data-bs-placement="right" title="ออกจากระบบ">
+      <i class="ti ti-logout"></i><span class="visually-hidden sidebar-menu-label">ออกจากระบบ</span>
+    </a>
+  </div>
+</nav>
+  <div class="app-sidebar-backdrop"></div>
+  <div class="app-main">
+    <header class="app-topbar">
+      <button type="button" class="app-hamburger" aria-label="เปิดเมนู" aria-expanded="false">
+        <i class="ti ti-menu-2"></i>
+      </button>
+      <h1 class="app-page-title">บันทึกเบิกจ่าย</h1>
+      <time class="dashboard-only dashboard-date" datetime="2026-12-26">26/12/2569</time>
+      <div class="app-user-menu">
+        <span class="app-user-name">ผู้ดูแลระบบ</span>
+                              </div>
+    </header>
+        <main class="app-content" id="main-content" tabindex="-1">
+
+<h2 class="page-title-echo">บันทึกเบิกจ่าย</h2>
+
+<div class="form-card">
+  <form method="post" action="#" novalidate>
+    
+    <div class="form-group">
+      <label for="item_id">อุปกรณ์ <span class="form-required">*</span></label>
+      <select id="item_id" name="item_id" class="form-control" required aria-describedby="item-stock-hint">
+        <option value="">-- เลือกอุปกรณ์ --</option>
+                  <option value="14"
+                  data-unit="เครื่อง"
+                  data-qty="9"
+                  >
+            IT-AP-001 — Access Point ติดผนัง          </option>
+                  <option value="8"
+                  data-unit="ชิ้น"
+                  data-qty="2"
+                  >
+            IT-WC-001 — กล้องเว็บแคม Logitech C270          </option>
+                  <option value="3"
+                  data-unit="เครื่อง"
+                  data-qty="20"
+                  >
+            IT-PC-001 — คอมพิวเตอร์ตั้งโต๊ะ HP ProDesk 400          </option>
+                  <option value="5"
+                  data-unit="ชิ้น"
+                  data-qty="6"
+                  >
+            IT-KB-001 — คีย์บอร์ด USB Logitech K120          </option>
+                  <option value="4"
+                  data-unit="จอ"
+                  data-qty="25"
+                  >
+            IT-PC-002 — จอมอนิเตอร์ Dell 24 นิ้ว          </option>
+                  <option value="10"
+                  data-unit="ตัว"
+                  data-qty="2"
+                  >
+            IT-SW-001 — สวิตช์เครือข่าย 24 พอร์ต          </option>
+                  <option value="11"
+                  data-unit="ตัว"
+                  data-qty="1"
+                  >
+            IT-SW-002 — สวิตช์เครือข่าย 8 พอร์ต          </option>
+                  <option value="12"
+                  data-unit="ม้วน"
+                  data-qty="3"
+                  >
+            IT-CB-001 — สายแลน CAT6 (ม้วน)          </option>
+                  <option value="18"
+                  data-unit="กล่อง"
+                  data-qty="8"
+                  >
+            IT-INK-002 — หมึกพิมพ์ Canon 337 (กล่อง)          </option>
+                  <option value="17"
+                  data-unit="กล่อง"
+                  data-qty="4"
+                  >
+            IT-INK-001 — หมึกพิมพ์ HP 85A (กล่อง)          </option>
+                  <option value="7"
+                  data-unit="ชิ้น"
+                  data-qty="4"
+                  >
+            IT-HS-001 — หูฟังพร้อมไมโครโฟน          </option>
+                  <option value="19"
+                  data-unit="ตัว"
+                  data-qty="2"
+                  >
+            IT-HDD-001 — ฮาร์ดดิสก์ภายนอก 1TB          </option>
+                  <option value="16"
+                  data-unit="เครื่อง"
+                  data-qty="3"
+                  >
+            IT-PR-002 — เครื่องพิมพ์ฉลากบาร์โค้ด          </option>
+                  <option value="15"
+                  data-unit="เครื่อง"
+                  data-qty="2"
+                  >
+            IT-PR-001 — เครื่องพิมพ์เลเซอร์ HP LaserJet M404          </option>
+                  <option value="9"
+                  data-unit="เครื่อง"
+                  data-qty="2"
+                  >
+            IT-UPS-001 — เครื่องสำรองไฟ UPS 800VA          </option>
+                  <option value="6"
+                  data-unit="ชิ้น"
+                  data-qty="6"
+                  >
+            IT-MS-001 — เมาส์ USB Logitech B100          </option>
+                  <option value="13"
+                  data-unit="เครื่อง"
+                  data-qty="7"
+                  >
+            IT-RT-001 — เราเตอร์ไร้สาย Wi-Fi 6          </option>
+                  <option value="20"
+                  data-unit="ตัว"
+                  data-qty="12"
+                  >
+            IT-USB-001 — แฟลชไดรฟ์ USB 32GB          </option>
+                  <option value="1"
+                  data-unit="เครื่อง"
+                  data-qty="14"
+                  >
+            IT-NB-001 — โน้ตบุ๊ก Dell Latitude 5440          </option>
+                  <option value="2"
+                  data-unit="เครื่อง"
+                  data-qty="5"
+                  >
+            IT-NB-002 — โน้ตบุ๊ก Lenovo ThinkPad E14          </option>
+              </select>
+      <div class="form-hint" id="item-stock-hint">เลือกอุปกรณ์เพื่อดูยอดคงเหลือปัจจุบัน</div>
+          </div>
+
+    <div class="form-group">
+      <label for="qty">จำนวนที่เบิก <span class="form-required">*</span></label>
+      <input type="number" id="qty" name="qty" class="form-control" required min="1" step="1"
+             value="" aria-describedby="qty-warning-hint">
+            <div class="form-hint" id="qty-warning-hint" aria-live="polite"></div>
+          </div>
+
+    <div class="form-group">
+      <label for="requester">ผู้ขอเบิก <span class="form-required">*</span></label>
+      <input type="text" id="requester" name="requester" class="form-control" required maxlength="100"
+             value="">
+          </div>
+
+    <div class="form-group">
+      <label for="department">แผนก/หน่วยงาน <span class="form-required">*</span></label>
+      <input type="text" id="department" name="department" class="form-control" required maxlength="100"
+             value="">
+          </div>
+
+    <div class="form-group">
+      <label for="ref_no">เลขที่เอกสารเบิก</label>
+      <input type="text" id="ref_no" name="ref_no" class="form-control" maxlength="50"
+             value="">
+          </div>
+
+    <div class="form-group">
+      <label for="note">หมายเหตุ</label>
+      <textarea id="note" name="note" class="form-control" maxlength="255"></textarea>
+          </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-app-primary">
+        <i class="ti ti-check"></i> บันทึกเบิกจ่าย
+      </button>
+      <a href="stockout.html" class="btn-app-outline">ยกเลิก</a>
+    </div>
+  </form>
+</div>
+
+<script>
+var itemSelect  = document.getElementById('item_id');
+var qtyInput    = document.getElementById('qty');
+var stockHint   = document.getElementById('item-stock-hint');
+var qtyWarnHint = document.getElementById('qty-warning-hint');
+
+function updateStockHint() {
+  var opt = itemSelect.options[itemSelect.selectedIndex];
+  if (!opt.value) {
+    stockHint.textContent = 'เลือกอุปกรณ์เพื่อดูยอดคงเหลือปัจจุบัน';
+    qtyWarnHint.textContent = '';
+    return;
+  }
+  var qty = parseInt(opt.dataset.qty, 10);
+  stockHint.textContent = 'ยอดคงเหลือปัจจุบัน: ' + qty + ' ' + opt.dataset.unit;
+
+  var requested = parseInt(qtyInput.value, 10);
+  if (!isNaN(requested) && requested > qty) {
+    qtyWarnHint.textContent = 'ยอดคงเหลือไม่พอ (มีอยู่ ' + qty + ' ' + opt.dataset.unit + ')';
+    qtyWarnHint.classList.add('status-danger');
+  } else {
+    qtyWarnHint.textContent = '';
+    qtyWarnHint.classList.remove('status-danger');
+  }
+}
+
+itemSelect.addEventListener('change', updateStockHint);
+qtyInput.addEventListener('input', updateStockHint);
+</script>
+
+    </main>
+  </div>
+</div>
+
+
+<div class="modal fade" id="confirmActionModal" tabindex="-1" aria-labelledby="confirmActionTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="confirmActionTitle">ยืนยันการทำรายการ</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+      </div>
+      <div class="modal-body" id="confirmActionMessage"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-app-outline" data-bs-dismiss="modal">ยกเลิก</button>
+        <button type="button" class="btn-app-primary" id="confirmActionSubmit">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/demo.js"></script>
+</body>
+</html>

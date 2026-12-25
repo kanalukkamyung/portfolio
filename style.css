@@ -109,6 +109,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 28px;margin:24p
 @media(max-width:560px){.top nav{display:none}.top .logo{min-height:68px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 /* จำนวนงานเป็นเลขคี่: งานแรกแสดงเต็มความกว้าง */
+#cu{margin-bottom:24px}
 @media (min-width:761px){#grid li:first-child:nth-last-child(odd){grid-column:1/-1}#grid li:first-child:nth-last-child(odd) .art,#grid li:first-child:nth-last-child(odd) .shot{aspect-ratio:16/8}#grid li:first-child:nth-last-child(odd) img{object-position:top}}
 /* งานที่เป็นภาพหน้าจอ: แสดงภาพเต็มความกว้างให้อ่านออก */
 .wide #more{grid-template-columns:minmax(0,1fr)}.wide #more img{border:1px solid var(--rule)}.wide #cart img{object-position:left top}
