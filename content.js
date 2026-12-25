@@ -38,8 +38,8 @@ const SITE = {
   ],
   // แถวภาพที่เลื่อนสวนทางกัน (แถวละ 4 รูป)
   slides: [
-    { art: 'laser', bg: '#455ce9', fg: '#455ce9' }, { art: 'clone', bg: '#1f2a4d', fg: '#7fd0c7' }, { art: 'fuser', bg: '#d9d4c9', fg: '#d9432f' }, 'images/code-2.webp',
-    { art: 'ink', bg: '#dfe9ee', fg: '#1f5c66' }, 'images/code-1.webp', { art: 'network', bg: '#5b2333', fg: '#f3b6a5' }, { art: 'update', bg: '#cfe0ea', fg: '#455ce9' }
+    { art: 'laser', bg: '#455ce9', fg: '#455ce9' }, { art: 'clone', bg: '#1f2a4d', fg: '#7fd0c7' }, { art: 'fuser', bg: '#d9d4c9', fg: '#d9432f' }, { art: 'talk', bg: '#cfe0ea', fg: '#455ce9' },
+    { art: 'ink', bg: '#dfe9ee', fg: '#1f5c66' }, { art: 'code', bg: '#1f5c66', fg: '#7fd0c7' }, { art: 'network', bg: '#5b2333', fg: '#f3b6a5' }, { art: 'update', bg: '#cfe0ea', fg: '#455ce9' }
   ],
   // ทักษะ: [ชื่อ, [รายการ], ภาพ]   ภาพใช้ art, bg, fg หรือ image: 'images/xxx.webp'
   skills: [
@@ -48,7 +48,7 @@ const SITE = {
     ['Network (พื้นฐาน)', ['ความรู้พื้นฐานด้าน LAN / Wi-Fi', 'การตั้งค่า IP Address เบื้องต้น', 'ติดตั้งสวิตช์และเตรียมสาย LAN', 'การตรวจสอบปัญหาการเชื่อมต่อเครือข่าย'],
       { art: 'network', bg: '#1f2a4d', fg: '#7fd0c7' }],
     ['Software & Development', ['Microsoft Office (Word, Excel, PowerPoint)', 'PHP / HTML / CSS / JavaScript', 'MySQL / phpMyAdmin'],
-      { image: 'images/code-1.webp', bg: '#000' }],
+      { art: 'code', bg: '#455ce9', fg: '#7fd0c7' }],
     ['Soft Skills', ['การวิเคราะห์และแก้ไขปัญหาเฉพาะหน้า', 'การสื่อสารและทำงานร่วมกับผู้อื่น', 'มีใจรักงานบริการ (Service Mind)', 'พร้อมเรียนรู้เทคโนโลยีใหม่ ๆ'],
       { art: 'talk', bg: '#d9d4c9', fg: '#455ce9' }]
   ],

@@ -9,6 +9,9 @@ const S = SITE;
 const me = `<img src="${esc(S.photo)}" alt="${esc(S.name)}">`;
 const R = (x, y, w, h, f, r = 3, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" opacity="${o}"/>`;
 const draw = {
+  code: f => R(62, 46, 276, 184, '#1c1d20', 14) + R(62, 72, 276, 6, '#3a3c42') + ['#ff7a59', '#ffd166', '#2fa36b'].map((c, i) => `<circle cx="${82 + i * 18}" cy="60" r="5" fill="${c}"/>`).join('')
+    + [[0, 46, '#ff7a59', 70, '#fff'], [18, 62, f, 44, '#ffd166'], [36, 84, '#fff', 34, f], [36, 40, '#ffd166', 78, '#8f9ab5'], [18, 54, f, 0, f], [0, 30, '#ff7a59', 0, f]].map(([x, a, c, b, d], i) => R(82, 95 + i * 21, 8, 7, '#5a5d66', 3) + R(104 + x, 94 + i * 21, a, 9, c, 4) + (b ? R(112 + x + a, 94 + i * 21, b, 9, d, 4) : '')).join('')
+    + R(262, 158, 100, 84, '#fff', 14) + `<path fill="none" stroke="#1c1d20" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M292 184l-14 16 14 16M332 184l14 16-14 16M318 180l-12 40"/>`,
   talk: f => R(52, 58, 196, 112, f, 22) + `<path fill="${f}" d="M84 160h46l-46 38z"/>` + R(78, 88, 140, 11, '#fff', 5) + R(78, 110, 112, 11, '#ffffffaa', 5) + R(78, 132, 76, 11, '#ffffffaa', 5)
     + R(166, 146, 182, 92, '#1c1d20', 22) + `<path fill="#1c1d20" d="M318 226h-46l46 36z"/><circle cx="212" cy="192" r="11" fill="#ffd166"/><circle cx="257" cy="192" r="11" fill="#ffd166"/><circle cx="302" cy="192" r="11" fill="#ffd166"/>`,
   laser: f => R(92, 92, 216, 122, '#f4f5f7', 14) + R(92, 178, 216, 36, '#c3cad6', 12) + `<path fill="#1c1d20" d="M126 92h148l-14 30H140z"/>` + R(150, 48, 100, 58, '#fff', 3) + [0, 1, 2].map(i => R(164, 60 + i * 13, [72, 54, 64][i], 5, '#b8c6d0')).join('') + R(118, 188, 164, 12, '#1c1d20', 4) + `<path fill="#fff" d="M136 196h128l14 48H122z"/>` + R(146, 212, 92, 5, f) + R(146, 224, 70, 5, '#b8c6d0') + `<circle cx="284" cy="146" r="7" fill="#2fa36b"/>` + R(56, 246, 288, 7, '#1c1d2033', 3),
