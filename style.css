@@ -1,4 +1,4 @@
-:root{color-scheme:light;--grey:#d9deea;--ink:#060606;--blue:#004170;--place:#24477f;--paper:#fff;--mist:#f2f2f2;--rule:#cfd1d4;--soft:#4e5257;--silk:#060606 url(images/waves.svg) center/cover;--ease:cubic-bezier(.76,0,.24,1);--g:max(5vw,20px)}
+:root{color-scheme:light;--grey:#d9deea;--ink:#060606;--blue:#004170;--place:#24477f;--paper:#fff;--mist:#f2f2f2;--rule:#cfd1d4;--soft:#4e5257;--grain:url(images/grain.svg) 0 0/240px;--silk:var(--grain),#050506 url(images/satin.svg) center/cover;--side:var(--grain),#050506 url(images/satin-side.svg) center/cover;--ease:cubic-bezier(.76,0,.24,1);--g:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 Anuphan,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
@@ -115,9 +115,9 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 28px;margin:24p
 .wide #more{grid-template-columns:minmax(0,1fr)}.wide #more img{border:1px solid var(--rule)}.wide #cart img{object-position:left top}
 .wide #cart{height:auto}.wide #cart .art{height:auto;aspect-ratio:1890/988}
 
-/* ธีมตามเรซูเม่: ดำลายคลื่น (วาดเป็น SVG) ขาว เทาอ่อน น้ำเงินกรม หัวข้อหนาขีดเส้นหนา-บาง */
-.hero,#menu{background:var(--silk)}
-footer{background:linear-gradient(#060606,#06060600 320px),var(--silk)}
+/* ธีมตามเรซูเม่: ผ้าซาตินดำ (วาดเป็น SVG) ขาว เทาอ่อน น้ำเงินกรม หัวข้อหนาขีดเส้นหนา-บาง */
+.hero{background:var(--silk)}#menu{background:var(--side)}
+footer{background:linear-gradient(#060606,#06060600 320px),var(--side)}
 #work,#about,.slides{background:var(--mist)}
 #work,#works,#about,#school{padding-top:clamp(72px,9vw,120px)}#about{padding-bottom:clamp(56px,6vw,84px)}.slides{padding-bottom:clamp(72px,9vw,120px)}
 #work h2,#works h2,#about h2,#school h2{width:fit-content;min-width:min(460px,100%);padding:0 0 18px;margin-bottom:clamp(32px,4vw,56px);color:var(--ink);font-size:clamp(32px,4.6vw,60px);line-height:1.3;font-weight:700;background:linear-gradient(var(--ink),var(--ink)) 0 100%/clamp(72px,8vw,110px) 9px no-repeat,linear-gradient(var(--ink),var(--ink)) 0 calc(100% - 3px)/100% 2px no-repeat}
@@ -126,10 +126,8 @@ footer{background:linear-gradient(#060606,#06060600 320px),var(--silk)}
 #edu h3{color:var(--place)}.cb h2{color:var(--place)}
 .serv li::marker{color:var(--blue)}
 
-.hero{background:radial-gradient(ellipse 46% 62% at 50% 42%,#9fb0c0 0,#6f8294cc 32%,#2b3a4899 64%,transparent 100%),var(--silk)}
 .place{background:#fff;color:var(--ink)}.place b{background:var(--blue)}
 .role p{font-weight:700}.role{text-transform:uppercase;font-size:clamp(24px,3.4vw,52px);line-height:1.2}
 .burger{box-shadow:0 0 0 1px #ffffff40}
 .ball.blue{background:#fff;color:var(--ink)}.ball.blue::before{background:var(--blue)}.ball.blue:hover{color:#fff}
 .ball{transition:color .3s}
-@media(max-width:760px){.hero{background:radial-gradient(ellipse 90% 46% at 50% 46%,#9fb0c0 0,#6f8294cc 34%,#2b3a4899 66%,transparent 100%),var(--silk)}}
