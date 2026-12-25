@@ -33,7 +33,7 @@ svg{display:block}img{max-width:100%}
 .place{position:absolute;left:0;top:50%;translate:0 -50%;display:flex;align-items:center;gap:26px;background:var(--ink);border-radius:0 99px 99px 0;padding:12px 12px 12px var(--g);line-height:1.35}
 .place b{width:60px;height:60px;border-radius:50%;background:var(--grey);display:grid;place-items:center}
 .place svg{width:32px;fill:none;stroke:#fff;stroke-width:1.5}
-.spin{transform-origin:20px 20px;animation:spin 3s linear infinite}.spin.b{animation-delay:-1.5s}@keyframes spin{from{transform:scaleX(-2.1)}to{transform:scaleX(2.1)}}
+.ready-dot{position:relative;display:block;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 16px #ffffff99}.ready-dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #fff;animation:ping 2.4s ease-out infinite}@keyframes ping{from{transform:none;opacity:.9}70%,to{transform:scale(3.6);opacity:0}}
 .role{position:absolute;right:var(--g);top:50%;translate:0 -50%;font-size:clamp(20px,2.3vw,34px);line-height:1.35}
 .role svg{width:28px;fill:none;stroke:#fff;stroke-width:1.8;margin-bottom:clamp(16px,4vw,56px)}
 .big{position:absolute;left:0;bottom:clamp(12px,3vh,36px);white-space:nowrap;font-size:clamp(96px,15.5vw,250px);line-height:1.15;font-weight:400;letter-spacing:-.02em}

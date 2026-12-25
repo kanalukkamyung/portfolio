@@ -54,7 +54,6 @@ const place = S.location[S.location.length - 1];
 
 /* ---------- ชิ้นส่วนที่ใช้ซ้ำ ---------- */
 const head = (title, lead = '') => `<section class="wrap page"><h1 class="title">${esc(title)}</h1>${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</section>`;
-const globe = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M3 20h34M6 11h28M6 29h28"/><ellipse class="spin" cx="20" cy="20" rx="8" ry="17"/><ellipse class="spin b" cx="20" cy="20" rx="8" ry="17"/></svg>';
 const workGrid = () => `<ul id="grid">${W.map((w, i) => `<li><a href="${workUrl(i)}">${w.images[0] ? shot(w.images[0]) : art(w)}<strong>${esc(w.title)}</strong><span>${esc(w.type)}</span></a></li>`).join('')}</ul>`;
 const meta = rows => `<dl class="meta">${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
 const fact = (h, body) => `<div class="fact"><h2>${esc(h)}</h2>${body}</div>`;
@@ -65,7 +64,7 @@ const views = {
   home: () => `
 <section id="home" class="hero">
   <div class="me" id="me">${me}</div>
-  <div class="place"><span>${S.location.map(esc).join('<br>')}</span><b>${globe}</b></div>
+  <div class="place"><span>${S.badge.map(esc).join('<br>')}</span><b><i class="ready-dot"></i></b></div>
   <div class="role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 7v12H7"/></svg><p>${S.role.map(esc).join('<br>')}</p></div>
   <h1 class="big"><span class="sr">${esc(S.name)}</span><span id="track" aria-hidden="true">${`<span>${esc(S.name)} —</span>`.repeat(4)}</span></h1>
 </section>
