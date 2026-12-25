@@ -283,3 +283,7 @@ dl.ready{display:block}
 @media(min-width:901px) and (max-height:800px){body[data-page=contact] .wrap.in{padding-top:84px;padding-bottom:20px}body[data-page=contact] h2{font-size:clamp(42px,min(6vw,10.5svh),84px)}body[data-page=contact] .ava{width:84px}body[data-page=contact] .pill{min-height:52px}body[data-page=contact] .pills{margin-top:24px}body[data-page=contact] .end{margin-top:8px}}
 @media(min-width:901px){body[data-page=contact] .pills{max-width:600px}}
 @media(min-width:761px){body:not([data-page=contact]) .pills{margin-top:18px}}
+
+/* ชื่อใหญ่ในหน้า Home: ฟอนต์ Unbounded ไล่สีขาวไปเงิน */
+.big{font-family:Unbounded,Anuphan,sans-serif;font-weight:300;font-size:clamp(68px,11.6vw,196px);line-height:1.35;letter-spacing:-.045em}
+#track span{background:linear-gradient(180deg,#fff 38%,#a4a8b0 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
