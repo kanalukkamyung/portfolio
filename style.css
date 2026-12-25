@@ -68,7 +68,7 @@ svg{display:block}img{max-width:100%}
 #about h2,#school h2,#works h2{font-size:clamp(32px,4.6vw,60px);line-height:1.3;margin-bottom:clamp(36px,5vw,72px)}
 .serv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,72px) clamp(20px,3.4vw,48px)}#about{padding-top:0}
 .serv .art{height:auto;aspect-ratio:4/3;margin-bottom:20px}.serv h3{font-size:clamp(20px,2.3vw,32px);line-height:1.4;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--rule)}.serv ul{margin:0;padding-left:1.1em;color:var(--soft)}.serv li{padding:4px 0}
-#school{padding-top:0}#edu{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}#edu li{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px clamp(24px,5vw,80px);padding:30px 0;border-top:1px solid var(--rule)}#edu h3{font-size:clamp(24px,2.4vw,34px);line-height:1.4}#edu p{color:var(--soft)}#edu p:first-child{color:var(--ink);font-weight:500}
+#school{padding-top:0}
 .curve{height:110px;overflow:hidden;position:relative;z-index:2;background:var(--ink);margin-bottom:-1px}
 .curve i{position:absolute;left:-10%;width:120%;top:0;height:100%;border-radius:0 0 50% 50%/0 0 100% 100%;background:var(--paper);transform-origin:top}
 
@@ -97,7 +97,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 28px;margin:24p
  .top nav a{padding:0 8px}.top nav a:last-child{padding-right:0}
  .place{top:auto;bottom:calc(clamp(96px,15.5vw,250px)*1.15 + 122px);padding:8px 8px 8px 20px;gap:14px;font-size:15px}.place b{width:44px;height:44px}
  .role{right:auto;left:20px;top:auto;bottom:calc(clamp(96px,15.5vw,250px)*1.15 + 26px);translate:none}.role svg{display:none}
- .me{height:min(84%,135vw)}#edu li,#grid{grid-template-columns:minmax(0,1fr)}
+ .me{height:min(84%,135vw)}#edu,#grid{grid-template-columns:minmax(0,1fr)}
  .intro,.serv{grid-template-columns:minmax(0,1fr)}.intro .ball{width:150px;height:150px}
  #list{border:0;display:grid;gap:36px}#list a{border:0;padding:0;grid-template-columns:minmax(0,1fr) auto}
  #list .th{display:block;grid-column:1/-1;aspect-ratio:4/3;margin-bottom:12px}
@@ -113,7 +113,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 28px;margin:24p
 .wide #cart{height:auto}.wide #cart .art{height:auto;aspect-ratio:1890/988}
 
 /* ธีมผ้าซาตินดำทั้งเว็บ: ขาว เงิน เทา ตัวอักษรบาง */
-body,dialog,#edu p:first-child{color:var(--text)}
+body,dialog{color:var(--text)}
 body{isolation:isolate}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(#050506a6,#050506a6),var(--grain),#050506 url(images/satin-side.webp) center/cover}
 .hero,footer{background:none}
@@ -251,3 +251,15 @@ body[data-page=contact] footer{min-height:100svh;display:grid;align-content:end}
 .live .type{animation:type 6s calc(var(--n)*.35s) var(--ease) infinite both}@keyframes type{0%{transform:scaleX(0)}10%,88%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
 .live .caret{animation:caret 1s steps(1) infinite}@keyframes caret{0%{opacity:1}50%{opacity:0}}
 .live .tag{animation:tag 3s ease-in-out infinite}@keyframes tag{50%{transform:translateY(-7px)}}
+
+/* ประวัติการศึกษา: การ์ดใหญ่ 2 ใบ ใบที่กำลังเรียนสว่างกว่า */
+#edu{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(14px,1.8vw,30px)}
+#edu li{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:clamp(340px,33vw,480px);padding:clamp(26px,3vw,48px);background:#1b1c1f;border:1px solid var(--rule);color:var(--soft)}
+#edu .now{background:linear-gradient(125deg,#f4f4f5,#c4c6cb 55%,#8f9298);color:#34363b;border-color:#fff}
+#edu li::after{content:"";position:absolute;z-index:-1;inset:0 auto 0 -60%;width:45%;background:linear-gradient(90deg,#fff0,#ffffff1f,#fff0);transform:skewX(-18deg)}#edu .now::after{background:linear-gradient(90deg,#fff0,#ffffffb0,#fff0)}
+.motion #edu li.in::after{animation:sheen 7s 1s ease-in-out infinite}@keyframes sheen{0%{left:-60%}35%,100%{left:125%}}
+#edu .lv{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 20px;font-weight:300;font-size:clamp(48px,6.4vw,100px);line-height:1.25;color:var(--text);margin-bottom:auto;padding-bottom:36px}#edu .now .lv,#edu li.now h3{color:#0b0b0d}
+#edu .lv span{font-weight:400;font-size:15px;line-height:1.5;padding:7px 18px;border:1px solid #0b0b0d;border-radius:99px;margin-top:.6em}
+#edu h3{font-weight:400;font-size:clamp(22px,2.2vw,32px);line-height:1.45;margin-bottom:6px;text-wrap:balance}#edu .end{margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}#edu .now .end{border-color:#0b0b0d40;color:#0b0b0d}
+#edu h3{color:var(--text)}
+@media(max-width:760px){#edu{grid-template-columns:minmax(0,1fr)}#edu li{min-height:290px}}
