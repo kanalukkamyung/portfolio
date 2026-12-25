@@ -241,3 +241,13 @@ body[data-page=contact] footer{min-height:100svh;display:grid;align-content:end}
 .group li:hover{background:#55585e;color:#fff}.group li:hover img{scale:1.12}
 @media(prefers-reduced-motion:reduce){.run{overflow-x:auto}.group[aria-hidden]{display:none}}
 .page+#school{padding-top:clamp(40px,6vw,90px)}
+
+/* ภาพซ่อมคอมและภาพโค้ดขยับ */
+.fan,.screw,.type,.tag{transform-box:fill-box;transform-origin:center}.type{transform-origin:0 50%}
+.live .fan{animation:turn 1.6s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
+.live .ram{animation:ram 4s var(--ease) infinite}@keyframes ram{0%,12%{transform:translateY(-34px)}40%,88%{transform:none}100%{transform:translateY(-34px)}}
+.live .screw{animation:screw 2.4s ease-in-out infinite}@keyframes screw{0%,15%{transform:none}65%,100%{transform:rotate(180deg)}}
+.live .driver{animation:driver 2.4s ease-in-out infinite}@keyframes driver{0%,100%{transform:translate(9px,-12px)}15%,65%{transform:none}25%,45%{transform:translate(1px,1px)}35%,55%{transform:translate(-1px,-1px)}}
+.live .type{animation:type 6s calc(var(--n)*.35s) var(--ease) infinite both}@keyframes type{0%{transform:scaleX(0)}10%,88%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
+.live .caret{animation:caret 1s steps(1) infinite}@keyframes caret{0%{opacity:1}50%{opacity:0}}
+.live .tag{animation:tag 3s ease-in-out infinite}@keyframes tag{50%{transform:translateY(-7px)}}
