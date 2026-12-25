@@ -9,6 +9,8 @@ const S = SITE;
 const me = `<img src="${esc(S.photo)}" alt="${esc(S.name)}">`;
 const R = (x, y, w, h, f, r = 3, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" opacity="${o}"/>`;
 const draw = {
+  talk: f => R(52, 58, 196, 112, f, 22) + `<path fill="${f}" d="M84 160h46l-46 38z"/>` + R(78, 88, 140, 11, '#fff', 5) + R(78, 110, 112, 11, '#ffffffaa', 5) + R(78, 132, 76, 11, '#ffffffaa', 5)
+    + R(166, 146, 182, 92, '#1c1d20', 22) + `<path fill="#1c1d20" d="M318 226h-46l46 36z"/><circle cx="212" cy="192" r="11" fill="#ffd166"/><circle cx="257" cy="192" r="11" fill="#ffd166"/><circle cx="302" cy="192" r="11" fill="#ffd166"/>`,
   laser: f => R(92, 92, 216, 122, '#f4f5f7', 14) + R(92, 178, 216, 36, '#c3cad6', 12) + `<path fill="#1c1d20" d="M126 92h148l-14 30H140z"/>` + R(150, 48, 100, 58, '#fff', 3) + [0, 1, 2].map(i => R(164, 60 + i * 13, [72, 54, 64][i], 5, '#b8c6d0')).join('') + R(118, 188, 164, 12, '#1c1d20', 4) + `<path fill="#fff" d="M136 196h128l14 48H122z"/>` + R(146, 212, 92, 5, f) + R(146, 224, 70, 5, '#b8c6d0') + `<circle cx="284" cy="146" r="7" fill="#2fa36b"/>` + R(56, 246, 288, 7, '#1c1d2033', 3),
   fuser: f => R(52, 96, 296, 34, '#4d5768', 17) + R(52, 100, 296, 8, '#76839a', 4) + R(52, 140, 296, 36, f, 18) + R(52, 145, 296, 8, '#ffffff55', 4) + R(34, 84, 26, 120, '#c3cad6', 5) + R(340, 84, 26, 120, '#c3cad6', 5) + [47, 353].map(x => `<circle cx="${x}" cy="113" r="7" fill="#1c1d20"/><circle cx="${x}" cy="158" r="7" fill="#1c1d20"/>`).join('') + R(60, 186, 280, 26, '#1c1d20', 5) + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => R(74 + i * 30, 192, 14, 14, '#3a3c42')).join('') + `<path fill="none" stroke="#ffd166" stroke-width="6" stroke-linecap="round" d="M353 206c0 34-40 22-46 50"/>`,
   ink: f => [['#3a3f4a', 56], ['#29a9d6', 132], ['#e0508f', 208], ['#f2c230', 284]].map(([c, x], i) => R(x, 92, 60, 120, '#ffffffcc', 10) + R(x + 6, [128, 146, 118, 158][i], 48, 212 - [128, 146, 118, 158][i] - 6, c, 6) + R(x + 20, 78, 20, 18, '#1c1d20', 4) + `<path fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" d="M${x + 30} 80C${x + 30} 44 ${200 + (i - 1.5) * 12} 66 ${200 + (i - 1.5) * 12} 34"/>`).join('') + R(166, 20, 68, 20, '#1c1d20', 5) + R(40, 220, 320, 14, f, 5),
@@ -38,7 +40,7 @@ const words = window.Intl?.Segmenter ? [...new Intl.Segmenter('th', { granularit
 $('#intro').innerHTML = words.map((w, i) => w.trim() ? `<span style="transition-delay:${i * 22}ms">${esc(w)}</span><wbr>` : ' ').join('');
 $('#about1').textContent = S.about;
 $('#list').innerHTML = S.jobs.map((p, i) => `<li><button data-i="${i}"><span class="th">${art(p)}</span><strong>${esc(p.place)}</strong><span>${esc(p.time)}</span></button></li>`).join('');
-$('#serv').innerHTML = S.skills.map(([a, b]) => `<div><h3>${esc(a)}</h3><ul>${b.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+$('#serv').innerHTML = S.skills.map(([a, b, p]) => `<div>${p ? art(p) : ''}<h3>${esc(a)}</h3><ul>${b.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
 $('#edu').innerHTML = S.education.map(([a, b, c, d]) => `<li><h3>${esc(b)}</h3><div><p>${esc(a)}</p><p>${esc(c)}</p>${d ? `<p>${esc(d)}</p>` : ''}</div></li>`).join('');
 $$('.soc').forEach(e => e.innerHTML = !S.socials.length ? 'อุบลราชธานี ประเทศไทย' : S.socials.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''));
 const P = S.jobs, shot = (u, alt = '') => `<span class="art"><img src="${esc(u)}" alt="${esc(alt)}"></span>`;
