@@ -123,7 +123,7 @@ $('main').insertAdjacentHTML('afterend', `
 <footer id="contact"><div class="wrap in">
   <h2><span class="ava">${me}</span>มาทำงาน<br>ด้วยกันไหม</h2>
   <div class="line"><button class="ball blue" id="copy" data-mag><span>คัดลอกอีเมล</span></button></div>
-  <div class="pills"><a class="pill" href="mailto:${esc(S.email)}" data-mag>${esc(S.email)}</a>${S.phone ? `<a class="pill" href="tel:${esc(S.phone.replace(/[^\d+]/g, ''))}" data-mag>${esc(S.phone)}</a>` : ''}${S.resume ? `<a class="pill" href="${esc(S.resume)}" download data-mag>ดาวน์โหลด Resume ↓</a>` : ''}</div>
+  <div class="pills"><a class="pill" href="mailto:${esc(S.email)}" data-mag>${esc(S.email)}</a>${S.instagram ? `<a class="pill" href="https://www.instagram.com/${esc(S.instagram)}/" target="_blank" rel="noopener noreferrer" data-mag>Instagram ↗</a>` : ''}${S.phone ? `<a class="pill" href="tel:${esc(S.phone.replace(/[^\d+]/g, ''))}" data-mag>${esc(S.phone)}</a>` : ''}${S.resume ? `<a class="pill" href="${esc(S.resume)}" download data-mag>ดาวน์โหลด Resume ↓</a>` : ''}</div>
   <p id="said" role="status"></p>
   <div class="end"><p>เวลาท้องถิ่น<br><b id="clock"></b></p><div class="soc">${S.socials.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div><p>${esc(place)} ประเทศไทย</p></div>
 </div></footer>
