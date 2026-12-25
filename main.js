@@ -30,7 +30,7 @@ const draw = {
   desk: f => R(66, 70, 82, 158, '#1c1d20', 8) + R(76, 82, 62, 12, '#3a3c42') + R(76, 100, 62, 12, '#3a3c42') + `<circle cx="107" cy="140" r="11" fill="${f}"/>` + [0, 1, 2, 3].map(i => R(82, 172 + i * 11, 50, 5, '#3a3c42')).join('') + R(170, 70, 172, 118, '#1c1d20', 8) + R(178, 78, 156, 100, '#fff', 3)
     + [0, 1, 2].map(i => `<circle cx="198" cy="${100 + i * 28}" r="9" fill="${i < 2 ? '#2fa36b' : f}"/>` + (i < 2 ? `<path d="M194 ${100 + i * 28}l3 4 6-8" fill="none" stroke="#fff" stroke-width="2.5"/>` : '') + R(216, 96 + i * 28, [96, 74, 86][i], 8, '#cdd3f2')).join('') + `<path fill="#1c1d20" d="M242 188h28l5 24h-38z"/>` + R(170, 212, 144, 16, '#f3f5ff', 4) + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => R(177 + i * 15, 216, 10, 7, '#a9b4f0', 2)).join('') + R(324, 211, 20, 17, '#f3f5ff', 8) + R(40, 228, 320, 7, '#2f43bd', 3)
 };
-const art = p => `<span class="art" style="background:${esc(p.bg)}">${p.image ? `<img src="${esc(p.image)}" alt="">` : `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${draw[p.art](esc(p.fg))}</svg>`}</span>`;
+const art = p => `<span class="art" style="background:${esc(p.bg)}">${p.image ? `<img src="${esc(p.image)}" alt="" style="object-position:${esc(p.pos || 'center')}">` : `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${draw[p.art](esc(p.fg))}</svg>`}</span>`;
 
 /* ---------- ใส่เนื้อหา ---------- */
 document.title = `${S.name} IT Support`;

@@ -13,13 +13,13 @@ const SITE = {
   // art: hospital | network | court | desk   หรือใส่ image: 'images/xxx.jpg' เพื่อใช้รูปจริง
   // url: ใส่ลิงก์ (ถ้ามี) แล้วปุ่ม "เปิดเว็บไซต์" จะแสดงในหน้ารายละเอียด
   jobs: [
-    { place: 'โรงพยาบาลสรรพสิทธิประสงค์', role: 'IT Support / Network (Intern)', time: '3 เดือน', art: 'hospital', bg: '#cfe0ea', fg: '#0f4c81', image: '', url: '',
+    { place: 'โรงพยาบาลสรรพสิทธิประสงค์', role: 'IT Support / Network (Intern)', time: '3 เดือน', art: 'hospital', bg: '#cfe0ea', fg: '#0f4c81', image: 'images/job-sunpasit.webp', url: '',
       text: 'ดูแลและซ่อมบำรุงคอมพิวเตอร์ เครื่องพิมพ์ สนับสนุนการใช้งานระบบคอมพิวเตอร์แก่บุคลากรภายในโรงพยาบาล ทั้งแบบ On-site และ Remote ตรวจสอบและแก้ไขปัญหา Hardware และ Software เพื่อให้การปฏิบัติงานเป็นไปอย่างต่อเนื่อง' },
-    { place: 'โรงพยาบาลสมเด็จพระยุพราชเดชอุดม', role: 'IT Support / Network (Intern)', time: '1 ปี', art: 'network', bg: '#1f2a4d', fg: '#7fd0c7', image: '', url: '',
+    { place: 'โรงพยาบาลสมเด็จพระยุพราชเดชอุดม', role: 'IT Support / Network (Intern)', time: '1 ปี', art: 'network', bg: '#1f2a4d', fg: '#7fd0c7', image: 'images/job-detudom.webp', url: '',
       text: 'ดูแลและซ่อมบำรุงคอมพิวเตอร์ เครื่องพิมพ์ และอุปกรณ์ต่อพ่วง ติดตั้งระบบปฏิบัติการและโปรแกรมต่าง ๆ พร้อมให้คำแนะนำและแก้ไขปัญหาการใช้งานแก่บุคลากรภายในองค์กร' },
-    { place: 'ศาลจังหวัดอุบลราชธานี', role: 'IT Support (Intern)', time: '5 เดือน', art: 'court', bg: '#d9d4c9', fg: '#8a5a34', image: '', url: '',
+    { place: 'ศาลจังหวัดอุบลราชธานี', role: 'IT Support (Intern)', time: '5 เดือน', art: 'court', bg: '#d9d4c9', fg: '#8a5a34', image: 'images/job-ubon.webp', pos: 'top', url: '',
       text: 'ติดตั้งและตั้งค่าเครื่องคอมพิวเตอร์และอุปกรณ์สำนักงาน สนับสนุนการใช้งานโปรแกรมและแก้ไขปัญหาด้านเทคนิคเบื้องต้นให้แก่เจ้าหน้าที่' },
-    { place: 'ศาลจังหวัดรัตนบุรี', role: 'IT Support (Intern)', time: '2 เดือน', art: 'desk', bg: '#455ce9', fg: '#ffd166', image: '', url: '',
+    { place: 'ศาลจังหวัดรัตนบุรี', role: 'IT Support (Intern)', time: '2 เดือน', art: 'desk', bg: '#455ce9', fg: '#ffd166', image: 'images/job-rattanaburi.webp', url: '',
       text: 'ตรวจสอบความพร้อมของเครื่องคอมพิวเตอร์และอุปกรณ์ต่อพ่วง พร้อมช่วยเหลือเจ้าหน้าที่ในการใช้งานและแก้ไขปัญหาซอฟต์แวร์เบื้องต้น' }
   ],
   // ผลงาน: รูปแรกใน images คือภาพปก รูปที่เหลือแสดงในหน้ารายละเอียด
