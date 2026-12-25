@@ -1,6 +1,6 @@
 // แก้ข้อมูลทั้งหมดของเว็บที่ไฟล์นี้ไฟล์เดียว
 const SITE = {
-  name: 'คนาลักษ์ คำยวง',
+  name: 'Kanaluk Kamyung',
   role: ['IT Support', '& Network'],
   location: ['อยู่ที่', 'อุบลราชธานี'],
   timezone: 'Asia/Bangkok',
