@@ -68,6 +68,8 @@ const views = {
 
   about: () => `${head('เกี่ยวกับผม', S.intro)}
 <section class="wrap" id="goal"><h2>เป้าหมายอาชีพ</h2><div class="goal">${text(S.goal)}</div></section>
+${S.journey ? `<section class="wrap" id="journey"><div class="side"><h2>Career Journey</h2><p>เส้นทางตั้งแต่ ปวส. จนถึงปัจจุบัน</p></div>
+  <ol class="path">${S.journey.map(j => { const u = j.slug ? `experience-${j.slug}.html` : j.url; return `<li class="step${j.next ? ' future' : ''}"><p class="no">${esc(j.tag)}<span>${esc(j.when)}</span></p><h3>${u ? `<a href="${esc(u)}">${esc(j.title)} ↗</a>` : esc(j.title)}</h3><p>${esc(j.text)}</p></li>`; }).join('')}</ol></section>` : ''}
 <section class="wrap" id="about"><h2>ทักษะความสามารถ</h2><div class="serv" id="serv">${S.skills.map(([a, b, p]) => `<div>${p ? art(p) : ''}<h3>${esc(a)}</h3><ul>${b.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div></section>
 <section class="slides" aria-hidden="true">${[0, 4].map(i => `<div class="row">${S.slides.slice(i, i + 4).map(u => u.art ? art(u) : shot(u)).join('')}</div>`).join('')}</section>
 <section class="wrap" id="school"><h2>ประวัติการศึกษา</h2><ul id="edu">${S.education.map(([a, b, c, d]) => `<li><h3>${esc(b)}</h3><div><p>${esc(a)}</p><p>${esc(c)}</p>${d ? `<p>${esc(d)}</p>` : ''}</div></li>`).join('')}</ul></section>`,

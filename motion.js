@@ -82,6 +82,7 @@ if (mouse) $$('.card .art').forEach(a => {
 
 /* ---------- 5. แสงตามเมาส์ เส้นบอกระยะเลื่อน และความเอียงของชื่อ ---------- */
 const bar = document.createElement('i'), glow = document.createElement('i'); bar.id = 'bar'; glow.id = 'glow'; document.body.append(bar); if (mouse) document.body.append(glow);
+const path = $('.path'), steps = $$('.step');
 const face = $('#me img'), track = $('#track');
 let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy, last = scrollY, skew = 0, then = performance.now();
 if (mouse) addEventListener('pointermove', e => {
@@ -97,6 +98,11 @@ const frame = now => {
     if (mouse) face.style.translate = `${(.5 - sx) * 22}px ${(.5 - sy) * 8}px`;
   }
   if (mouse) { gx += (tx - gx) * .09; gy += (ty - gy) * .09; glow.style.transform = `translate(${gx}px,${gy}px)`; }
+  if (path) {   // เส้น Career Journey วิ่งตามการเลื่อน จุดที่ผ่านแล้วจะสว่าง
+    const r = path.getBoundingClientRect(), at = innerHeight * .62 - r.top;
+    path.style.setProperty('--p', Math.max(0, Math.min(1, at / r.height)));
+    steps.forEach(s => s.classList.toggle('on', s.offsetTop + 14 < at));
+  }
   bar.style.transform = `scaleX(${y / Math.max(1, root.scrollHeight - innerHeight)})`;
   last = y; requestAnimationFrame(frame);
 };
