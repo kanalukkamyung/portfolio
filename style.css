@@ -265,5 +265,5 @@ body[data-page=contact] footer{min-height:100svh;display:grid;align-content:end}
 @media(max-width:760px){#edu{grid-template-columns:minmax(0,1fr)}#edu li{min-height:290px}}
 
 /* ภาพ AI และการ์ดใบสุดท้ายเมื่อจำนวนเป็นเลขคี่ */
-.star{transform-box:fill-box;transform-origin:center}.live .star{animation:star 2.6s ease-in-out infinite}.live .star:last-child{animation-delay:-1.3s}@keyframes star{50%{transform:scale(.72) rotate(45deg)}}
+.live .flow.slow{opacity:.7}.live .flow.slow path,.live .flow.slow path:nth-child(even){animation-duration:5s}
 @media(min-width:761px){#serv>div:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:inherit}#serv>div:last-child:nth-child(odd) .art{grid-row:1/3;margin-bottom:0}}
