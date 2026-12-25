@@ -25,7 +25,7 @@ const SITE = {
     { tag: 'โครงงาน', when: 'ปัจจุบัน', title: 'พัฒนา ITStock', text: 'ระบบเบิกและยืมอุปกรณ์ไอที โครงงานปริญญาตรีที่กำลังพัฒนา', url: 'projects.html' },
     { tag: 'ก้าวต่อไป', when: 'มีนาคม 2570', title: 'สำเร็จการศึกษา และเริ่มงาน IT Support', text: 'มุ่งสู่ตำแหน่ง System Administrator', next: true }
   ],
-  resume: '',           // ใส่ชื่อไฟล์ เช่น 'resume.pdf' แล้วปุ่มดาวน์โหลดจะแสดงเอง
+  resume: 'resume-kanaluk-kamyung.pdf',           // ใส่ชื่อไฟล์ เช่น 'resume.pdf' แล้วปุ่มดาวน์โหลดจะแสดงเอง
   stats: [ ['4', 'แห่ง', 'หน่วยงานที่ฝึกงาน'], ['1', 'ปี', 'ช่วงฝึกงานที่ยาวที่สุด'], ['2570', '', 'ปีที่คาดว่าจะสำเร็จการศึกษา'] ],
 
   // art: hospital | network | court | desk   หรือใส่ image: 'images/xxx.jpg' เพื่อใช้รูปจริง
