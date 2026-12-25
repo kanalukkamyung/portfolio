@@ -5,7 +5,7 @@ const SITE = {
   location: ['อยู่ที่', 'อุบลราชธานี'],
   timezone: 'Asia/Bangkok',
   photo: 'images/me.webp',
-  email: 'kanaluk.kamyung@gmail.com',
+  email: 'kanaluk.kamyung22@gmail.com',
   instagram: '2_.jimmy',   // ชื่อ IG ไม่ต้องใส่ @   เว้นว่าง = ซ่อนปุ่ม
   phone: '',            // เว้นว่าง = ไม่แสดงเบอร์โทรบนเว็บสาธารณะ
   intro: 'นักศึกษาสาขาการจัดการธุรกิจดิจิทัล มีประสบการณ์ฝึกงานด้าน IT Support ตรวจสอบและแก้ไขปัญหาคอมพิวเตอร์ เครื่องพิมพ์ และซอฟต์แวร์',
