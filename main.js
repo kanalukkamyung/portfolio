@@ -121,7 +121,7 @@ $('main').insertAdjacentHTML('beforebegin', `
 <aside id="menu" inert><p>Menu</p><nav aria-label="เมนูด้านข้าง">${nav('')}</nav><div>${esc(place)} ประเทศไทย</div></aside>`);
 $('main').insertAdjacentHTML('afterend', `
 <footer id="contact"><div class="wrap in">
-  <h2><span class="ava">${me}</span>พร้อมร่วมงาน<br>กับทีมของคุณ</h2>${page === 'contact' && S.ready ? `
+  <h2><span class="ava"><img src="images/avatar.webp" alt="${esc(S.name)}"></span>พร้อมร่วมงาน<br>กับทีมของคุณ</h2>${page === 'contact' && S.ready ? `
   <dl class="ready">${S.ready.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}
   ${page === 'contact' ? '' : '<div class="line"><button class="ball blue" id="copy" data-mag><span>คัดลอกอีเมล</span></button></div>'}
   <div class="pills">${page === 'contact' ? '<button class="pill main" id="copy" data-mag><span>คัดลอกอีเมล</span></button>' : ''}<a class="pill" href="mailto:${esc(S.email)}" data-mag>${esc(S.email)}</a>${S.phone ? `<a class="pill" href="tel:${esc(S.phone.replace(/[^\d+]/g, ''))}" data-mag>${esc(S.phone)}</a>` : ''}${S.instagram ? `<a class="pill" href="https://www.instagram.com/${esc(S.instagram)}/" target="_blank" rel="noopener noreferrer" data-mag>Instagram ↗</a>` : ''}${S.resume ? `<a class="pill" href="${esc(S.resume)}" download data-mag>ดาวน์โหลด Resume ↓</a>` : ''}</div>
