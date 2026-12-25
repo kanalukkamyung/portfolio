@@ -63,10 +63,10 @@ const SITE = {
     // เพิ่มผลงานใหม่: ใส่ , ต่อท้าย } ด้านบน แล้ววางบรรทัดด้านล่างโดยเอา // ออก
     // { title: 'ชื่องาน', type: 'ประเภท', images: ['images/ชื่อรูป.webp'], text: 'อธิบายสั้น ๆ' }
   ],
-  // แถวภาพที่เลื่อนสวนทางกัน (แถวละ 4 รูป)
-  slides: [
-    { art: 'laser', bg: '#3a3c41', fg: '#6b6e74' }, { art: 'clone', bg: '#2c2e32', fg: '#b9bbc0' }, { art: 'fuser', bg: '#45474d', fg: '#8e9197' }, { art: 'talk', bg: '#3a3c41', fg: '#85888f' },
-    { art: 'ink', bg: '#45474d', fg: '#8e9197' }, { art: 'code', bg: '#45474d', fg: '#c9cbcf' }, { art: 'network', bg: '#2c2e32', fg: '#d5d7da' }, { art: 'update', bg: '#3a3c41', fg: '#6b6e74' }
+  // โปรแกรมที่ใช้: โลโก้วิ่งวน 2 แถว   เพิ่มใหม่: ['ชื่อโปรแกรม', 'images/logos/ชื่อไฟล์.svg']
+  apps: [
+    [['Windows', 'images/logos/windows.svg'], ['Word', 'images/logos/word.svg'], ['Excel', 'images/logos/excel.svg'], ['PowerPoint', 'images/logos/powerpoint.svg'], ['MySQL', 'images/logos/mysql.svg'], ['phpMyAdmin', 'images/logos/phpmyadmin.svg']],
+    [['PHP', 'images/logos/php.svg'], ['HTML', 'images/logos/html.svg'], ['CSS', 'images/logos/css.svg'], ['JavaScript', 'images/logos/javascript.svg'], ['Bootstrap', 'images/logos/bootstrap.svg'], ['XAMPP', 'images/logos/xampp.svg']]
   ],
   // ทักษะ: [ชื่อ, [รายการ], ภาพ]   ภาพใช้ art, bg, fg หรือ image: 'images/xxx.webp'
   skills: [

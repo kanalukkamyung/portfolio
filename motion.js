@@ -68,7 +68,7 @@ $$('#serv>div, #grid>li, .exp, .shot-big').forEach((e, i) => { e.classList.add('
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 setTimeout(() => $$('.rise, .up, .card').forEach(e => seen.observe(e)), wait);
 const live = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
-$$('.card, .slides').forEach(e => live.observe(e));
+$$('.card, #apps').forEach(e => live.observe(e));
 
 /* ---------- 4. การ์ดเอียง 3 มิติ และแสงวิ่งตามเมาส์ ---------- */
 if (mouse) $$('.card .art').forEach(a => {

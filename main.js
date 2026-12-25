@@ -71,7 +71,7 @@ const views = {
 ${S.journey ? `<section class="wrap" id="journey"><div class="side"><h2>Career Journey</h2><p>เส้นทางตั้งแต่ ปวส. จนถึงปัจจุบัน</p></div>
   <ol class="path">${S.journey.map(j => { const u = j.slug ? `experience-${j.slug}.html` : j.url; return `<li class="step${j.next ? ' future' : ''}"><p class="no">${esc(j.tag)}<span>${esc(j.when)}</span></p><h3>${u ? `<a href="${esc(u)}">${esc(j.title)} ↗</a>` : esc(j.title)}</h3><p>${esc(j.text)}</p></li>`; }).join('')}</ol></section>` : ''}
 <section class="wrap" id="about"><h2>ทักษะความสามารถ</h2><div class="serv" id="serv">${S.skills.map(([a, b, p]) => `<div>${p ? art(p) : ''}<h3>${esc(a)}</h3><ul>${b.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div></section>
-<section class="slides" aria-hidden="true">${[0, 4].map(i => `<div class="row">${S.slides.slice(i, i + 4).map(u => u.art ? art(u) : shot(u)).join('')}</div>`).join('')}</section>
+<section id="apps"><h2 class="wrap">โปรแกรมที่ใช้</h2>${S.apps.map(r => { const g = (hide = '') => `<ul class="group"${hide}>${r.map(([n, u]) => `<li><img src="${esc(u)}" alt=""><span>${esc(n)}</span></li>`).join('')}</ul>`; return `<div class="run"><div class="belt">${g()}${g(' aria-hidden="true"')}</div></div>`; }).join('')}</section>
 <section class="wrap" id="school"><h2>ประวัติการศึกษา</h2><ul id="edu">${S.education.map(([a, b, c, d]) => `<li><h3>${esc(b)}</h3><div><p>${esc(a)}</p><p>${esc(c)}</p>${d ? `<p>${esc(d)}</p>` : ''}</div></li>`).join('')}</ul></section>`,
 
   experience: () => `${head('ประสบการณ์ฝึกงาน', `ฝึกงานด้าน IT Support ${P.length} แห่ง ทั้งในโรงพยาบาลและศาล`)}
@@ -188,8 +188,8 @@ if (mouse) {
 }
 
 /* ---------- การเคลื่อนไหวตามการเลื่อน ---------- */
-const track = $('#track'), rows = $$('.row'), slides = $('.slides'), pic = $('#me');
-let x = 0, dir = -1, last = scrollY, slide = 0, unit = 1, then = performance.now();
+const track = $('#track'), pic = $('#me');
+let x = 0, dir = -1, last = scrollY, unit = 1, then = performance.now();
 const size = () => { if (track) unit = track.firstElementChild.getBoundingClientRect().width || 1; };
 size(); addEventListener('resize', size); document.fonts?.ready.then(size);
 const frame = now => {
@@ -200,10 +200,6 @@ const frame = now => {
   if (!calm) {
     const d = y - last; if (Math.abs(d) > 1) dir = d > 0 ? -1 : 1;
     if (track && y < h * 1.2) { x += dir * dt * (.09 + Math.min(Math.abs(d), 60) * .006); x = ((x % unit) - unit) % unit; track.style.transform = `translateX(${x}px)`; pic.style.transform = `translateY(${y * .22}px)`; }
-    if (slides) {
-      const r = slides.getBoundingClientRect(), t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / h));
-      slide += (t - slide) * .1; rows[0].style.transform = `translateX(${slide * -9}vw)`; rows[1].style.transform = `translateX(${slide * 9}vw)`;
-    }
   }
   last = y; requestAnimationFrame(frame);
 };
