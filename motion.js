@@ -3,7 +3,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObser
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const root = document.documentElement, mouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
 root.classList.add('motion');
-if ($('#load')) root.style.setProperty('--wait', 700 + SITE.hello.length * 140 + 'ms');
+const wait = $('#load') ? 700 + SITE.hello.length * 140 : $('#veil.on') ? 650 : 0; root.style.setProperty('--wait', wait + 'ms');
 
 /* ---------- 1. ผ้าซาตินพลิ้วตามเมาส์ (WebGL) ถ้าเครื่องไม่รองรับจะเห็นภาพผ้านิ่งแทน ---------- */
 const hero = $('.hero'), cloth = document.createElement('div'); cloth.id = 'cloth';
@@ -44,26 +44,29 @@ pic.onload = () => { try {
     gl.uniform1f(us, now / 1000); gl.uniform1f(uk, push); gl.uniform2f(ur, canvas.width, canvas.height); gl.uniform2f(um, sx, sy); gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 } catch (e) { draw = null; cloth.remove(); } };
-pic.src = 'images/satin.webp';
+if (hero) pic.src = 'images/satin.webp';
 
 /* ---------- 2. หัวข้อ: แยกตัวอักษรให้ทยอยโผล่ ---------- */
-const cut = t => window.Intl?.Segmenter ? [...new Intl.Segmenter('th', { granularity: 'grapheme' }).segment(t)].map(x => x.segment) : [t];
-$$('main h2, footer h2').forEach(h => {
+const cut = (t, by) => window.Intl?.Segmenter ? [...new Intl.Segmenter('th', { granularity: by }).segment(t)].map(x => x.segment) : [t];
+$$('main h2, h1.title, footer h2').forEach(h => {
   h.setAttribute('aria-label', h.textContent.trim()); let i = 0;
   [...h.childNodes].forEach(n => {
     if (n.nodeType !== 3 || !n.data.trim()) return;
     const f = document.createElement('span'); f.setAttribute('aria-hidden', 'true');
-    f.append(...cut(n.data.trim()).map(c => { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i++); s.textContent = c; return s; }));
+    f.append(...cut(n.data.trim(), 'word').map(word => {   // แยกเป็นคำก่อน เพื่อไม่ให้ตัดบรรทัดกลางคำ
+      const w = document.createElement('span'); w.className = 'wd';
+      w.append(...cut(word, 'grapheme').map(c => { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i++); s.textContent = c; return s; })); return w;
+    }));
     n.replaceWith(f);
   });
   h.classList.add('rise');
 });
 
 /* ---------- 3. เนื้อหาโผล่เมื่อเลื่อนถึง ---------- */
-$$('#list>li, #edu>li').forEach((e, i) => { e.classList.add('up'); e.style.setProperty('--i', i % 4); });
-$$('#serv>div, #grid>li').forEach((e, i) => { e.classList.add('card'); e.style.setProperty('--i', i % 2); });
+$$('#list>li, #edu>li, .stats>li, .fact, .goal').forEach((e, i) => { e.classList.add('up'); e.style.setProperty('--i', i % 4); });
+$$('#serv>div, #grid>li, .exp, .shot-big').forEach((e, i) => { e.classList.add('card'); e.style.setProperty('--i', i % 2); });
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-$$('.rise, .up, .card').forEach(e => seen.observe(e));
+setTimeout(() => $$('.rise, .up, .card').forEach(e => seen.observe(e)), wait);
 const live = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
 $$('.card, .slides').forEach(e => live.observe(e));
 
@@ -83,10 +86,10 @@ const face = $('#me img'), track = $('#track');
 let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy, last = scrollY, skew = 0, then = performance.now();
 if (mouse) addEventListener('pointermove', e => {
   push = Math.min(1, push + Math.hypot(e.movementX, e.movementY) * .006);
-  tx = e.clientX; ty = e.clientY; const r = hero.getBoundingClientRect(); mx = (tx - r.left) / r.width; my = (ty - r.top) / r.height;
+  tx = e.clientX; ty = e.clientY; if (!hero) return; const r = hero.getBoundingClientRect(); mx = (tx - r.left) / r.width; my = (ty - r.top) / r.height;
 }, { passive: true });
 const frame = now => {
-  const dt = now - then, y = scrollY, top = y < hero.offsetHeight; then = now;
+  const dt = now - then, y = scrollY, top = hero && y < hero.offsetHeight; then = now;
   sx += (mx - sx) * .06; sy += (my - sy) * .06; push *= .975;
   if (top) {
     if (draw) draw(now, dt);

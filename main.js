@@ -32,65 +32,134 @@ const draw = {
 };
 const art = p => `<span class="art" style="background:${esc(p.bg)}">${p.image ? `<img src="${esc(p.image)}" alt="" style="object-position:${esc(p.pos || 'center')}">` : `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${draw[p.art](esc(p.fg))}</svg>`}</span>`;
 
-/* ---------- ใส่เนื้อหา ---------- */
-document.title = `${S.name} IT Support`;
-$$('[data-t=name]').forEach(e => e.textContent = S.name);
-$('#place').innerHTML = S.location.map(esc).join('<br>');
-$('#role').innerHTML = S.role.map(esc).join('<br>');
-$('#me').innerHTML = $('#ava').innerHTML = me;
-$('#track').innerHTML = `<span>${esc(S.name)} —</span>`.repeat(4);
-const words = window.Intl?.Segmenter ? [...new Intl.Segmenter('th', { granularity: 'word' }).segment(S.intro)].map(w => w.segment) : [S.intro];
-$('#intro').innerHTML = words.map((w, i) => w.trim() ? `<span style="transition-delay:${i * 22}ms">${esc(w)}</span><wbr>` : ' ').join('');
-$('#about1').textContent = S.about;
-$('#list').innerHTML = S.jobs.map((p, i) => `<li><button data-i="${i}"><span class="th">${art(p)}</span><strong>${esc(p.place)}</strong><span>${esc(p.time)}</span></button></li>`).join('');
-$('#serv').innerHTML = S.skills.map(([a, b, p]) => `<div>${p ? art(p) : ''}<h3>${esc(a)}</h3><ul>${b.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
-$('#edu').innerHTML = S.education.map(([a, b, c, d]) => `<li><h3>${esc(b)}</h3><div><p>${esc(a)}</p><p>${esc(c)}</p>${d ? `<p>${esc(d)}</p>` : ''}</div></li>`).join('');
-$$('.soc').forEach(e => e.innerHTML = !S.socials.length ? 'อุบลราชธานี ประเทศไทย' : S.socials.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''));
-const P = S.jobs, shot = (u, alt = '') => `<span class="art"><img src="${esc(u)}" alt="${esc(alt)}"></span>`;
-$$('.row').forEach((r, i) => r.innerHTML = S.slides.slice(i * 4, i * 4 + 4).map(u => u.art ? art(u) : shot(u)).join(''));
-$('#grid').innerHTML = S.works.map((w, i) => `<li><button data-i="${i}">${w.images[0] ? shot(w.images[0]) : art(w)}<strong>${esc(w.title)}</strong><span>${esc(w.type)}</span></button></li>`).join('');
-$('#peek>div').innerHTML = P.map(art).join('');
-$('#tel').hidden = !S.phone; $('#mail').textContent = S.email; $('#mail').href = 'mailto:' + S.email;
-$('#tel').textContent = S.phone; $('#tel').href = 'tel:' + S.phone.replace(/[^\d+]/g, '');
+/* ---------- เมนูและลิงก์ ---------- */
+const page = document.body.dataset.page, P = S.jobs, W = S.works;
+const menuItems = [['Home', 'index.html', 'home'], ['About', 'about.html', 'about'], ['Experience', 'experience.html', 'experience'], ['Projects', 'projects.html', 'projects'], ['Contact', 'contact.html', 'contact']];
+const now = page === 'place' ? 'experience' : page;
+const nav = extra => menuItems.map(([n, u, k]) => `<a href="${u}"${k === now ? ' aria-current="page"' : ''}${extra}>${n}</a>`).join('');
+const placeUrl = p => `experience-${p.slug}.html`, workUrl = i => W.length > 1 ? `projects.html?w=${i + 1}` : 'projects.html';
+const shot = (u, alt = '') => `<span class="art"><img src="${esc(u)}" alt="${esc(alt)}"></span>`;
+const num = i => String(i + 1).padStart(2, '0');
+const place = S.location[S.location.length - 1];
+
+/* ---------- ชิ้นส่วนที่ใช้ซ้ำ ---------- */
+const head = (title, lead = '') => `<section class="wrap page"><h1 class="title">${esc(title)}</h1>${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</section>`;
+const globe = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M3 20h34M6 11h28M6 29h28"/><ellipse class="spin" cx="20" cy="20" rx="8" ry="17"/><ellipse class="spin b" cx="20" cy="20" rx="8" ry="17"/></svg>';
+const workGrid = () => `<ul id="grid">${W.map((w, i) => `<li><a href="${workUrl(i)}">${w.images[0] ? shot(w.images[0]) : art(w)}<strong>${esc(w.title)}</strong><span>${esc(w.type)}</span></a></li>`).join('')}</ul>`;
+const meta = rows => `<dl class="meta">${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
+const fact = (h, body) => `<div class="fact"><h2>${esc(h)}</h2>${body}</div>`;
+const text = t => `<p>${esc(t)}</p>`;
+
+/* ---------- เนื้อหาแต่ละหน้า ---------- */
+const views = {
+  home: () => `
+<section id="home" class="hero">
+  <div class="me" id="me">${me}</div>
+  <div class="place"><span>${S.location.map(esc).join('<br>')}</span><b>${globe}</b></div>
+  <div class="role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 7v12H7"/></svg><p>${S.role.map(esc).join('<br>')}</p></div>
+  <h1 class="big"><span class="sr">${esc(S.name)}</span><span id="track" aria-hidden="true">${`<span>${esc(S.name)} —</span>`.repeat(4)}</span></h1>
+</section>
+<section class="wrap intro"><p class="lead" id="intro"></p><div><p>${esc(S.about)}</p><a class="ball" href="about.html" data-mag><span>About me</span></a></div></section>
+<ul class="wrap stats">${S.stats.map(([a, b, d]) => `<li><b>${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</b><span>${esc(d)}</span></li>`).join('')}</ul>
+<section class="wrap" id="work"><h2>ประสบการณ์ฝึกงาน</h2>
+  <ul id="list">${P.map((p, i) => `<li><a href="${placeUrl(p)}" data-i="${i}"><span class="th">${art(p)}</span><strong>${esc(p.place)}</strong><span>${esc(p.time)}</span></a></li>`).join('')}</ul>
+  <div class="more"><a class="pill" href="experience.html" data-mag>View all ↗</a></div></section>
+<section class="wrap" id="works"><h2>ผลงานเด่น</h2>${workGrid()}</section>`,
+
+  about: () => `${head('เกี่ยวกับผม', S.intro)}
+<section class="wrap" id="goal"><h2>เป้าหมายอาชีพ</h2><div class="goal">${text(S.goal)}</div></section>
+<section class="wrap" id="about"><h2>ทักษะความสามารถ</h2><div class="serv" id="serv">${S.skills.map(([a, b, p]) => `<div>${p ? art(p) : ''}<h3>${esc(a)}</h3><ul>${b.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div></section>
+<section class="slides" aria-hidden="true">${[0, 4].map(i => `<div class="row">${S.slides.slice(i, i + 4).map(u => u.art ? art(u) : shot(u)).join('')}</div>`).join('')}</section>
+<section class="wrap" id="school"><h2>ประวัติการศึกษา</h2><ul id="edu">${S.education.map(([a, b, c, d]) => `<li><h3>${esc(b)}</h3><div><p>${esc(a)}</p><p>${esc(c)}</p>${d ? `<p>${esc(d)}</p>` : ''}</div></li>`).join('')}</ul></section>`,
+
+  experience: () => `${head('ประสบการณ์ฝึกงาน', `ฝึกงานด้าน IT Support ${P.length} แห่ง ทั้งในโรงพยาบาลและศาล`)}
+<section class="wrap exps">${P.map((p, i) => `<a class="exp" href="${placeUrl(p)}">${art(p)}<div><span class="no">${num(i)}</span><h2>${esc(p.place)}</h2><p>${esc(p.role)}</p><p class="no">${esc(p.time)}</p><span class="go">ดูรายละเอียด ↗</span></div></a>`).join('')}</section>`,
+
+  place: () => {
+    const i = Math.max(0, P.findIndex(p => p.slug === document.body.dataset.slug)), p = P[i], n = P[(i + 1) % P.length];
+    return `
+<section class="wrap spot"><div class="blur" aria-hidden="true"><img src="${esc(p.wide)}" alt=""></div>
+  <span class="no">${num(i)} / ${num(P.length - 1)}</span><h1 class="title">${esc(p.place)}</h1>
+  ${meta([['ตำแหน่ง', p.role], ['ระยะเวลา', p.time]])}
+  <div class="shot-big">${shot(p.wide, p.place)}</div></section>
+<section class="wrap facts">${fact('หน้าที่รับผิดชอบ', text(p.text))}${p.solved ? fact('ปัญหาที่แก้ไข', text(p.solved)) : ''}${p.tools ? fact('เครื่องมือที่ใช้', `<ul class="chips">${p.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`) : ''}${p.learned ? fact('สิ่งที่ได้เรียนรู้', text(p.learned)) : ''}</section>
+<a class="wrap next" href="${placeUrl(n)}">${art(n)}<span class="no">Next Experience ↗</span><b>${esc(n.place)}</b></a>`;
+  },
+
+  projects: () => {   // มีงานเดียว: เปิดหน้างานนั้นเลย   มีหลายงาน: แสดงหน้ารวม
+    const k = +new URLSearchParams(location.search).get('w'), w = W.length === 1 ? W[0] : W[k - 1];
+    if (!w) return `${head('ผลงาน')}<section class="wrap" id="works">${workGrid()}</section>`;
+    const [first, ...rest] = w.rows || [];
+    return `
+<section class="wrap spot"><h1 class="title">${esc(w.title)}</h1>${meta([['ประเภทงาน', w.type], ...(first ? [first] : [])])}
+  <div class="shot-big${w.wide ? ' web' : ''}">${w.images[0] ? shot(w.images[0], w.title) : art(w)}</div></section>
+<section class="wrap facts">${fact('ภาพรวม', text(w.text))}${rest.map(([a, b]) => fact(a, text(b))).join('')}</section>
+${w.images.slice(1).map(u => `<div class="wrap shot-big">${shot(u, w.title)}</div>`).join('')}`;
+  },
+
+  contact: () => ''
+};
+
+/* ---------- ประกอบหน้า ---------- */
+$('main').innerHTML = views[page]();
+$('main').insertAdjacentHTML('beforebegin', `
+<header class="top"><a class="logo" href="index.html" data-mag><span>©</span> <span>${esc(S.name)}</span></a><nav aria-label="เมนูหลัก">${nav(' data-mag')}</nav></header>
+<button id="burger" class="burger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="menu" data-mag><i></i><i></i></button>
+<div id="shade"></div>
+<aside id="menu" inert><p>Menu</p><nav aria-label="เมนูด้านข้าง">${nav('')}</nav><div>${esc(place)} ประเทศไทย</div></aside>`);
+$('main').insertAdjacentHTML('afterend', `
+<footer id="contact"><div class="wrap in">
+  <h2><span class="ava">${me}</span>มาทำงาน<br>ด้วยกันไหม</h2>
+  <div class="line"><button class="ball blue" id="copy" data-mag><span>คัดลอกอีเมล</span></button></div>
+  <div class="pills"><a class="pill" href="mailto:${esc(S.email)}" data-mag>${esc(S.email)}</a>${S.phone ? `<a class="pill" href="tel:${esc(S.phone.replace(/[^\d+]/g, ''))}" data-mag>${esc(S.phone)}</a>` : ''}${S.resume ? `<a class="pill" href="${esc(S.resume)}" download data-mag>ดาวน์โหลด Resume ↓</a>` : ''}</div>
+  <p id="said" role="status"></p>
+  <div class="end"><p>เวลาท้องถิ่น<br><b id="clock"></b></p><div class="soc">${S.socials.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div><p>${esc(place)} ประเทศไทย</p></div>
+</div></footer>
+<div id="veil" aria-hidden="true"><span></span></div>`);
+if (page === 'home') document.body.insertAdjacentHTML('beforeend', `<div id="peek" aria-hidden="true"><div>${P.map(art).join('')}</div></div><div id="view" aria-hidden="true">ดูเพิ่ม</div>`);
+
+const lead = $('#intro');
+if (lead) {
+  const words = window.Intl?.Segmenter ? [...new Intl.Segmenter('th', { granularity: 'word' }).segment(S.intro)].map(w => w.segment) : [S.intro];
+  lead.innerHTML = words.map((w, i) => w.trim() ? `<span style="transition-delay:${i * 22}ms">${esc(w)}</span><wbr>` : ' ').join('');
+}
 const tick = () => $('#clock').textContent = new Date().toLocaleTimeString('th-TH', { timeZone: S.timezone, hour: '2-digit', minute: '2-digit' }) + ' น.';
 tick(); setInterval(tick, 10000);
 
-/* ---------- หน้าโหลดคำทักทาย ---------- */
-if (!calm && !location.hash) {
-  const l = document.createElement('div'); l.id = 'load'; l.setAttribute('aria-hidden', 'true'); l.textContent = S.hello[0]; document.body.append(l);
-  S.hello.forEach((h, i) => setTimeout(() => l.textContent = h, i ? 450 + i * 140 : 0));
-  setTimeout(() => l.classList.add('go'), 700 + S.hello.length * 140);
-  setTimeout(() => l.remove(), 1800 + S.hello.length * 140);
+/* ---------- ม่านเปลี่ยนหน้า และหน้าโหลดคำทักทาย (เฉพาะครั้งแรกที่เข้าเว็บ) ---------- */
+const root = document.documentElement, veil = $('#veil'), store = { get: k => { try { return sessionStorage[k]; } catch { return ''; } }, set: (k, v) => { try { v ? sessionStorage[k] = v : sessionStorage.removeItem(k); } catch {} } };
+const from = store.get('go'); store.set('go', '');
+if (from && !calm) {
+  veil.firstElementChild.textContent = from; veil.classList.add('on');
+  requestAnimationFrame(() => { root.classList.remove('cover'); veil.classList.add('out'); });
+  setTimeout(() => veil.classList.remove('on', 'out'), 1200);
+} else {
+  root.classList.remove('cover');
+  if (page === 'home' && !calm && !store.get('hi')) {
+    const l = document.createElement('div'); l.id = 'load'; l.setAttribute('aria-hidden', 'true'); l.textContent = S.hello[0]; document.body.append(l);
+    S.hello.forEach((h, i) => setTimeout(() => l.textContent = h, i ? 450 + i * 140 : 0));
+    setTimeout(() => l.classList.add('go'), 700 + S.hello.length * 140);
+    setTimeout(() => l.remove(), 1800 + S.hello.length * 140);
+  }
 }
+store.set('hi', '1');
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (!a || calm || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download') || !/\.html(\?|$)/.test(a.getAttribute('href'))) return;
+  e.preventDefault(); if (veil.classList.contains('in')) return;
+  const file = a.getAttribute('href'), p = P.find(p => placeUrl(p) === file), m = menuItems.find(x => file.startsWith(x[1]));
+  const name = p ? p.place : m ? m[0] : S.name;
+  veil.firstElementChild.textContent = name; veil.classList.add('in'); store.set('go', name);
+  setTimeout(() => location.href = file, 780);
+});
+addEventListener('pageshow', e => { if (e.persisted) { veil.className = ''; root.classList.remove('cover', 'open'); store.set('go', ''); } });   // กดย้อนกลับ
 
 /* ---------- เมนู ---------- */
-const root = document.documentElement, burger = $('#burger'), menu = $('#menu');
+const burger = $('#burger'), menu = $('#menu');
 const toggle = on => { root.classList.toggle('open', on); menu.inert = !on; burger.setAttribute('aria-expanded', on); burger.setAttribute('aria-label', on ? 'ปิดเมนู' : 'เปิดเมนู'); };
 burger.onclick = () => toggle(!root.classList.contains('open'));
 $('#shade').onclick = () => toggle(false);
-menu.onclick = e => { if (e.target.closest("a")) toggle(false); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('open')) { toggle(false); burger.focus(); } });
-
-/* ---------- รายละเอียดผลงาน ---------- */
-const box = $('#case'), list = $('#list');
-const show = (cover, title, text, rows, url, more = []) => {
-  root.classList.remove('peek');
-  $('#cart').innerHTML = cover; $('#ct').textContent = title; $('#cx').textContent = text;
-  $('#case dl').innerHTML = rows.map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('');
-  $('#cu').hidden = !url; if (url) $('#cu').href = url;
-  $('#more').innerHTML = more.map((u, i) => `<img src="${esc(u)}" alt="${esc(title)} ภาพที่ ${i + 2}">`).join('');
-  box.showModal(); box.scrollTop = 0;
-};
-list.onclick = e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const p = P[b.dataset.i]; box.classList.toggle('wide', false); $('#cu').textContent = 'เปิดเว็บไซต์'; show(art(p), p.place, p.text, [['ตำแหน่ง', p.role], ['ระยะเวลา', p.time]], p.url);
-};
-$('#grid').onclick = e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const w = S.works[b.dataset.i]; show(w.images[0] ? shot(w.images[0], w.title) : art(w), w.title, w.text, [['ประเภทงาน', w.type], ...(w.rows || [])], w.url, w.images.slice(1)); box.classList.toggle('wide', !!w.wide); $('#cu').textContent = w.link || 'เปิดเว็บไซต์';
-};
-$('#shut').onclick = () => box.close();
-box.onclick = e => { if (e.target === box) box.close(); };
 
 $('#copy').onclick = async () => {
   try { await navigator.clipboard.writeText(S.email); $('#said').textContent = 'คัดลอกอีเมลแล้ว'; }
@@ -98,25 +167,28 @@ $('#copy').onclick = async () => {
 };
 
 /* ---------- เมาส์: ภาพตัวอย่างและปุ่มแม่เหล็ก ---------- */
+const list = $('#list');
 let mx = 0, my = 0, px = 0, py = 0, vx = 0, vy = 0;
 if (mouse) {
   addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
-  list.addEventListener('pointerover', e => {
-    const b = e.target.closest('button'); if (!b || innerWidth <= 760) return;
-    if (!root.classList.contains('peek')) { px = vx = e.clientX; py = vy = e.clientY; }
-    $('#peek>div').style.translate = `0 ${-330 * b.dataset.i}px`; root.classList.add('peek');
-  });
-  list.addEventListener('pointerleave', () => root.classList.remove('peek'));
+  if (list) {
+    list.addEventListener('pointerover', e => {
+      const b = e.target.closest('a'); if (!b || innerWidth <= 760) return;
+      if (!root.classList.contains('peek')) { px = vx = e.clientX; py = vy = e.clientY; }
+      $('#peek>div').style.translate = `0 ${-330 * b.dataset.i}px`; root.classList.add('peek');
+    });
+    list.addEventListener('pointerleave', () => root.classList.remove('peek'));
+  }
   if (!calm) $$('[data-mag]').forEach(el => {
     el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), k = .3; el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * k}px,${(e.clientY - r.top - r.height / 2) * k}px)`; });
-    el.addEventListener('pointerleave', () => { const from = el.style.transform; el.style.transform = ''; el.animate([{ transform: from }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.3,1.7,.5,1)' }); });
+    el.addEventListener('pointerleave', () => { const old = el.style.transform; el.style.transform = ''; el.animate([{ transform: old }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.3,1.7,.5,1)' }); });
   });
 }
 
 /* ---------- การเคลื่อนไหวตามการเลื่อน ---------- */
-const track = $('#track'), rows = $$('.row'), slides = $('.slides'), curve = $('.curve'), round = $('.curve i'), pic = $('#me');
+const track = $('#track'), rows = $$('.row'), slides = $('.slides'), pic = $('#me');
 let x = 0, dir = -1, last = scrollY, slide = 0, unit = 1, then = performance.now();
-const size = () => unit = track.firstElementChild.getBoundingClientRect().width || 1;
+const size = () => { if (track) unit = track.firstElementChild.getBoundingClientRect().width || 1; };
 size(); addEventListener('resize', size); document.fonts?.ready.then(size);
 const frame = now => {
   const dt = Math.min(now - then, 50), y = scrollY, h = innerHeight; then = now;
@@ -125,17 +197,17 @@ const frame = now => {
   if (root.classList.contains('peek')) { $('#peek').style.transform = `translate(${px}px,${py}px)`; $('#view').style.transform = `translate(${vx}px,${vy}px)`; }
   if (!calm) {
     const d = y - last; if (Math.abs(d) > 1) dir = d > 0 ? -1 : 1;
-    if (y < h * 1.2) { x += dir * dt * (.09 + Math.min(Math.abs(d), 60) * .006); x = ((x % unit) - unit) % unit; track.style.transform = `translateX(${x}px)`; pic.style.transform = `translateY(${y * .22}px)`; }
-    const r = slides.getBoundingClientRect(), t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / h));
-    slide += (t - slide) * .1; rows[0].style.transform = `translateX(${slide * -9}vw)`; rows[1].style.transform = `translateX(${slide * 9}vw)`;
-    const c = curve.getBoundingClientRect(); round.style.transform = `scaleY(${1 - Math.max(0, Math.min(1, (h - c.top) / h)) * .75})`;
+    if (track && y < h * 1.2) { x += dir * dt * (.09 + Math.min(Math.abs(d), 60) * .006); x = ((x % unit) - unit) % unit; track.style.transform = `translateX(${x}px)`; pic.style.transform = `translateY(${y * .22}px)`; }
+    if (slides) {
+      const r = slides.getBoundingClientRect(), t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / h));
+      slide += (t - slide) * .1; rows[0].style.transform = `translateX(${slide * -9}vw)`; rows[1].style.transform = `translateX(${slide * 9}vw)`;
+    }
   }
   last = y; requestAnimationFrame(frame);
 };
 requestAnimationFrame(frame);
 
-const lead = $('#intro');
-if (!calm && 'IntersectionObserver' in window) {
+if (lead && !calm && 'IntersectionObserver' in window) {
   lead.classList.add('wait');
   const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { lead.classList.remove('wait'); seen.disconnect(); } }, { threshold: .2 });
   seen.observe(lead);
