@@ -147,9 +147,9 @@ if (from && !calm) {
 } else {
   root.classList.remove('cover');
   if (page === 'home' && !calm && !store.get('hi')) {
-    const l = document.createElement('div'); l.id = 'load'; l.setAttribute('aria-hidden', 'true'); l.innerHTML = `<span><b>${esc(S.hello)}</b></span>`; document.body.append(l);
-    setTimeout(() => l.classList.add('go'), 1900);
-    setTimeout(() => l.remove(), 3000);
+    const l = document.createElement('div'); l.id = 'load'; l.setAttribute('aria-hidden', 'true'); l.innerHTML = `<span>${S.hello.map((h, i) => `<b style="--d:${i * 1050}ms">${esc(h)}</b>`).join('')}</span>`; document.body.append(l);
+    setTimeout(() => l.classList.add('go'), 450 + S.hello.length * 1050);
+    setTimeout(() => l.remove(), 1550 + S.hello.length * 1050);
   }
 }
 store.set('hi', '1');
