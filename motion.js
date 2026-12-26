@@ -3,7 +3,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObser
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const root = document.documentElement, mouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
 root.classList.add('motion');
-const wait = $('#load') ? 700 + SITE.hello.length * 140 : $('#veil.on') ? 650 : 0; root.style.setProperty('--wait', wait + 'ms');
+const wait = $('#load') ? 1900 : $('#veil.on') ? 650 : 0; root.style.setProperty('--wait', wait + 'ms');
 
 /* ---------- 1. ผ้าซาตินพลิ้วตามเมาส์ (WebGL) ถ้าเครื่องไม่รองรับจะเห็นภาพผ้านิ่งแทน ---------- */
 const hero = $('.hero'), cloth = document.createElement('div'); cloth.id = 'cloth';
